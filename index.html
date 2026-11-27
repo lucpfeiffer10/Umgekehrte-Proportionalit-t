@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umgekehrt proportional – Lernwebsite 6. Klasse</title>
+<meta name="description" content="Interaktive, reizarme Lernwebsite zur umgekehrten Proportionalität für die 6. Primarklasse.">
+<style>
+:root{
+  --bg:#FAFAF8; --paper:#FFFFFF; --ink:#2A2E33; --muted:#5F666D; --line:#DADDE0; --line2:#C4C9CE;
+  --pet:#2C6B6F; --pet-d:#1F5154; --pet-l:#E7F0F0;
+  --blue:#3B5F8C; --blue-l:#E8EEF6;
+  --hl:#F3F1E6; --note:#9A6A1E; --note-l:#FBF6EC;
+  --r:12px;
+  --font:-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:19px;line-height:1.5}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+
+/* Kopfzeile */
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;min-height:60px}
+.homebtn{border:1px solid var(--line2);background:var(--paper);border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600;color:var(--ink)}
+.homebtn:hover{border-color:var(--ink)}
+.stname{font-weight:600;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);white-space:nowrap}
+.progress .bar{width:110px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress .bar span{display:block;height:100%;background:var(--pet)}
+
+/* Inhalt */
+main{max-width:980px;margin:0 auto;padding:28px 20px 130px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px;font-weight:700}
+h2{font-size:22px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.task{font-size:20px;margin:0 0 22px;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.cols > *{min-width:0}
+@media (max-width:820px){ .cols{grid-template-columns:1fr;gap:24px} h1{font-size:25px} }
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.center{text-align:center}
+.lbl{font-size:16px;color:var(--muted);margin:0 0 8px}
+
+/* Schaltflächen */
+.btn{min-height:50px;padding:10px 20px;border-radius:10px;border:1px solid var(--line2);background:var(--paper);font-weight:600;font-size:18px;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--pet);border-color:var(--pet);color:#fff}
+.btn.pri:hover{background:var(--pet-d)}
+.btn.sel{background:var(--pet-l);border-color:var(--pet);color:var(--pet-d)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:17px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choices .btn{min-width:64px}
+.tested::after{content:" ✓";color:var(--pet);font-weight:700}
+
+/* Fusszeile mit festen Positionen */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.bottom .in{max-width:980px;margin:0 auto;padding:12px 20px;display:grid;grid-template-columns:auto auto 1fr auto auto;gap:12px;align-items:center}
+.bottom .btn{min-width:120px}
+.bottom .inv{visibility:hidden}
+
+/* Rückmeldung */
+.fb{margin-top:18px;padding:12px 16px;border-left:4px solid var(--line2);background:var(--paper);border-radius:0 10px 10px 0;font-size:18px}
+.fb.ok{border-left-color:var(--pet);background:var(--pet-l)}
+.fb.no{border-left-color:var(--note);background:var(--note-l)}
+.fb.info{border-left-color:var(--blue);background:var(--blue-l)}
+
+/* Hilfe */
+.help{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.hint{margin-bottom:14px}
+.hint .hk{font-size:15px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+.gstep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+.linkbtn{border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:600;padding:6px 0;font-size:17px}
+
+/* Merksatz */
+.merk{border:2px solid var(--pet);border-radius:var(--r);padding:20px 22px;background:var(--paper)}
+.merk .mk{font-size:15px;font-weight:700;color:var(--pet);display:block;margin-bottom:6px}
+.merk p{font-size:21px;font-weight:600;margin:0 0 8px}
+.merk p:last-child{margin:0}
+
+/* Eingaben */
+.in-num{width:96px;min-height:48px;border:2px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:21px;font-weight:600;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
+.in-num:focus{border-color:var(--pet);outline:none;box-shadow:0 0 0 3px rgba(44,107,111,.2)}
+.in-num.good{border-color:var(--pet);background:var(--pet-l)}
+.in-num.bad{border-color:var(--note)}
+.unit{color:var(--muted);font-weight:600;margin-left:4px}
+
+/* Wertetabelle */
+.vt{display:flex;justify-content:center;align-items:flex-start;max-width:100%}
+.vt svg{flex:0 0 auto;overflow:visible}
+.vt-t{border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff}
+.vt-r{display:grid;grid-template-columns:minmax(120px,auto) minmax(120px,auto);height:var(--rh)}
+.vt-r > div{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 12px;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);white-space:nowrap}
+.vt-r > div:first-child{border-right:2px solid var(--ink)}
+.vt-h{height:var(--hh)}
+.vt-h > div{border-top:0;font-size:15px;font-weight:700;background:#F1F2F3;white-space:normal;text-align:center;line-height:1.2;color:var(--ink)}
+.vt-r.hl > div{background:var(--hl)}
+.vt-r.empty > div{color:transparent}
+.vt-r .q{color:var(--muted)}
+.vt-r.sum > div{border-top:2px solid var(--ink)}
+.vt .arr path{fill:none;stroke-width:2.5;stroke-linecap:round}
+.vt .arr text{font-size:16px;font-weight:700;font-family:var(--font)}
+.vt .arr rect{fill:#fff;stroke-width:1.5}
+.vt-r .in-num{width:84px;min-height:40px;font-size:19px;padding:2px 6px}
+@media (max-width:560px){
+  main{padding:20px 14px 130px}
+  .vt-r{grid-template-columns:minmax(78px,auto) minmax(92px,auto)}
+  .vt-r > div{font-size:18px;padding:0 6px}
+  .vt-r .in-num{width:66px}
+  .bottom .btn{min-width:0;padding:8px 12px;font-size:16px}
+  .top .in{padding:8px 12px;gap:10px}
+  .progress .bar{width:56px}
+}
+
+/* Spielsteine, Gruppen */
+.groups{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.gbox{border:1.5px solid var(--line2);border-radius:10px;background:#fff;padding:8px;min-width:64px;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:4px}
+button.gbox:hover{border-color:var(--pet)}
+.gbox.over{border-color:var(--pet);background:var(--pet-l)}
+.gbox .gl{font-size:14px;color:var(--muted);font-weight:600}
+.pool{border:1.5px dashed var(--line2);border-radius:10px;padding:10px;min-height:60px;background:#fff}
+.stone{touch-action:none}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%)}
+.side{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.side > div{flex:1;min-width:220px}
+.arrowtxt{align-self:center;font-size:28px;color:var(--muted);flex:0 0 auto!important;min-width:0!important}
+
+/* Auswahlfragen */
+.mc{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.mc button{text-align:left;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:12px 16px;font-size:18px;min-height:52px}
+.mc button:hover{border-color:var(--ink)}
+.mc button.ok{border:2px solid var(--pet);background:var(--pet-l)}
+.mc button.no{border:2px solid var(--note)}
+
+/* Startseite */
+.intro{font-size:20px;max-width:680px;margin-bottom:26px}
+.list{display:flex;flex-direction:column;gap:10px;max-width:680px}
+.item{display:flex;align-items:center;gap:16px;text-align:left;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:16px 18px;font-size:19px;font-weight:600;color:var(--ink);min-height:64px}
+.item:hover{border-color:var(--ink)}
+.item .n{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:16px;flex:0 0 34px}
+.item .t{flex:1}
+.item .ck{color:var(--pet);font-weight:700}
+.item .opt{font-size:15px;color:var(--muted);font-weight:500}
+.sep{height:1px;background:var(--line);margin:10px 0}
+
+/* Grafik */
+.plot{width:100%;max-width:620px;height:auto;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:10px}
+.plot .grid line{stroke:#ECEEF0}
+.plot .axis line,.plot .axis path{stroke:var(--ink);stroke-width:1.5}
+.plot text{font-family:var(--font);font-size:13px;fill:var(--muted)}
+.plot .pt{fill:var(--pet)}
+.plot .pt2{fill:var(--blue)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px}
+
+.modalbg{position:fixed;inset:0;background:rgba(30,34,38,.35);display:grid;place-items:center;z-index:40;padding:20px}
+.modal{background:#fff;border-radius:var(--r);padding:24px;max-width:440px;width:100%}
+table.simple{border-collapse:collapse;font-size:18px}
+table.simple td,table.simple th{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <button class="homebtn" id="homeBtn" type="button" hidden>Start</button>
+  <div class="stname" id="stName">Umgekehrt proportional</div>
+  <div class="progress" id="prog" hidden><div class="bar"><span id="progBar"></span></div><span id="progTxt"></span></div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<nav class="bottom" id="bottom" hidden aria-label="Lernschritt"><div class="in">
+  <button class="btn" type="button" id="bBack">Zurück</button>
+  <button class="btn" type="button" id="bHelp">Hilfe</button>
+  <span></span>
+  <button class="btn" type="button" id="bCheck">Überprüfen</button>
+  <button class="btn pri" type="button" id="bNext">Weiter</button>
+</div></nav>
+<script>
+"use strict";
+/* ============ Hilfsfunktionen ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const eq = (a, b) => Math.abs(a - b) < 1e-6;
+/* Zahl mit Dezimalkomma anzeigen: 1.5 -> 1,5 */
+function fmtNum(x) { if (x == null || !isFinite(x)) return '–'; const r = Math.round(x * 100) / 100; let s = Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, ''); return s.replace('.', ','); }
+/* akzeptiert 1,5 · 1.5 · 12 */
+function parseNum(str) { const s = String(str == null ? '' : str).trim().replace(/\s/g, '').replace(',', '.'); if (!/^\d{1,6}(\.\d{1,3})?$/.test(s)) return null; return parseFloat(s); }
+const SAY = { times: '×', div: '÷' };
+
+/* ============ Speicher ============ */
+const STORE = 'umgekehrtProp_v1';
+function fresh() { return { v: 1, st: {} }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.v === 1 && s.st) return s; } catch (e) { } return fresh(); }
+let P = load();
+function save() { try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (e) { } }
+function st(id) { if (!P.st[id]) P.st[id] = { step: 0, c: {}, done: false }; return P.st[id]; }
+
+/* ============ Spielsteine ============ */
+function stonesSVG(n, maxCols, color) {
+  if (n <= 0) return '';
+  const cols = Math.min(n, maxCols || 6), rows = Math.ceil(n / cols), d = 20, r = 7.5;
+  let s = `<svg width="${cols * d + 2}" height="${rows * d + 2}" viewBox="0 0 ${cols * d + 2} ${rows * d + 2}" aria-hidden="true">`;
+  for (let i = 0; i < n; i++) s += `<circle cx="${(i % cols) * d + d / 2 + 1}" cy="${Math.floor(i / cols) * d + d / 2 + 1}" r="${r}" fill="${color || '#2C6B6F'}"/>`;
+  return s + '</svg>';
+}
+function groupsHTML(g, per, opts = {}) {
+  const cols = per > 12 ? 6 : per > 6 ? 4 : per > 3 ? 3 : per;
+  return `<div class="groups" aria-label="${g} Gruppen mit je ${per} Steinen">${Array.from({ length: g }, () => `<div class="gbox">${stonesSVG(per, cols)}${opts.noLabel ? '' : `<span class="gl">${per}</span>`}</div>`).join('')}</div>`;
+}
+
+/* ============ Wertetabelle mit Pfeilen ============
+   rows: {a, b, aIn, bIn, key, hl, empty, aText, bText}
+   arrows: {from, to, l, r, lvl}  l = links (Spalte 1), r = rechts (Spalte 2) */
+function vtHTML(cfg) {
+  const ROW = cfg.compact ? 44 : 52, HEAD = 52;
+  const narrow = window.innerWidth < 560;
+  const arrows = cfg.arrows || [];
+  const maxLvl = arrows.reduce((m, a) => Math.max(m, a.lvl || 0), 0);
+  const G = arrows.length ? (narrow ? 58 : 84) + maxLvl * (narrow ? 26 : 30) : 4;
+  const H = HEAD + cfg.rows.length * ROW;
+  const fa = cfg.fmtA || (x => fmtNum(x) + (cfg.unitA ? ' ' + cfg.unitA : ''));
+  const fb = cfg.fmtB || (x => fmtNum(x) + (cfg.unitB ? ' ' + cfg.unitB : ''));
+  const side = L => {
+    let s = `<svg width="${G}" height="${H}" viewBox="0 0 ${G} ${H}" aria-hidden="true">`;
+    arrows.forEach(a => {
+      const lab = L === 'L' ? a.l : a.r;
+      if (lab == null) return;
+      const dn = a.to > a.from;
+      const y1 = HEAD + a.from * ROW + ROW / 2 + (dn ? 5 : -5), y2 = HEAD + a.to * ROW + ROW / 2 + (dn ? -5 : 5);
+      const bulge = (narrow ? 26 : 34) + (a.lvl || 0) * (narrow ? 26 : 30);
+      const x0 = L === 'L' ? G - 3 : 3, xc = L === 'L' ? x0 - bulge : x0 + bulge;
+      const ax = 0.25 * x0 + 0.75 * xc, ay = (y1 + y2) / 2;
+      const col = L === 'L' ? '#2C6B6F' : '#3B5F8C';
+      const w = Math.max(32, String(lab).length * (narrow ? 8.5 : 10) + 14);
+      let lx = Math.max(1, Math.min(G - w - 1, ax - w / 2));
+      const hx = L === 'L' ? x0 - 10 : x0 + 10;
+      s += `<g class="arr"><path style="stroke:${col}" d="M ${x0} ${y1} C ${xc} ${y1}, ${xc} ${y2}, ${L === 'L' ? x0 - 6 : x0 + 6} ${y2}"/><polygon points="${x0},${y2} ${hx},${y2 - 6} ${hx},${y2 + 6}" style="fill:${col}"/>`;
+      s += `<rect x="${lx}" y="${ay - 14}" width="${w}" height="28" rx="7" style="stroke:${col}"/><text x="${lx + w / 2}" y="${ay + 6}" text-anchor="middle" style="fill:${col}${narrow ? ';font-size:14px' : ''}">${esc(lab)}</text></g>`;
+    });
+    return s + '</svg>';
+  };
+  let t = `<div class="vt" style="--rh:${ROW}px;--hh:${HEAD}px">${side('L')}<div class="vt-t" role="table" aria-label="Wertetabelle"><div class="vt-r vt-h" role="row"><div role="columnheader">${cfg.headA}</div><div role="columnheader">${cfg.headB}</div></div>`;
+  cfg.rows.forEach((r, i) => {
+    const key = r.key || ('r' + i);
+    const cell = (v, isIn, fmtF, k, unit, txt) => isIn ? `<input class="in-num" data-k="${key}-${k}" inputmode="decimal" autocomplete="off" aria-label="Wert in Zeile ${i + 1}">${unit ? `<span class="unit">${unit}</span>` : ''}` : txt != null ? txt : (v == null ? '<span class="q">?</span>' : fmtF(v));
+    t += `<div class="vt-r ${r.hl ? 'hl' : ''} ${r.empty ? 'empty' : ''} ${r.sum ? 'sum' : ''}" role="row"><div role="cell">${r.empty ? '&nbsp;' : cell(r.a, r.aIn, fa, 'a', cfg.unitA, r.aText)}</div><div role="cell">${r.empty ? '&nbsp;' : cell(r.b, r.bIn, fb, 'b', cfg.unitB, r.bText)}</div></div>`;
+  });
+  return t + `</div>${side('R')}</div>`;
+}
+
+/* ============ Ziehen (immer zusätzlich zum Antippen) ============ */
+function makeDraggable(src, getTargets, onDrop) {
+  src.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false, over = null;
+    const hit = (x, y) => getTargets().find(t => { const r = t.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { moved = true; ghost = src.cloneNode(true); ghost.classList.add('ghost'); document.body.appendChild(ghost); }
+      if (moved) { ev.preventDefault(); ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; const t = hit(ev.clientX, ev.clientY); if (t !== over) { over && over.classList.remove('over'); over = t; over && over.classList.add('over'); } }
+    };
+    const up = ev => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (moved) { ghost && ghost.remove(); over && over.classList.remove('over'); src._dragged = true; setTimeout(() => src._dragged = false, 60); const t = hit(ev.clientX, ev.clientY); if (t) onDrop(t); }
+    };
+    window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  });
+}
+
+/* ============ Bausteine ============ */
+function merkHTML(lines, title = 'Merksatz') { return `<div class="merk" role="note"><span class="mk">${title}</span>${lines.map(l => `<p>${l}</p>`).join('')}</div>`; }
+function fbSet(el, type, msg) { el.hidden = false; el.className = 'fb ' + type; el.innerHTML = msg; }
+
+/* eine Auswahlfrage; options: [{t, ok, fb}] */
+function mcQuestion(container, q, options, onSolved, opts = {}) {
+  const box = h(`<div><p style="font-weight:700;font-size:20px;margin-bottom:12px">${q}</p><div class="mc"></div><div class="fb" hidden aria-live="polite"></div></div>`);
+  const mc = $('.mc', box), f = $('.fb', box); let solved = false;
+  options.forEach(o => {
+    const b = h(`<button type="button">${o.t}</button>`);
+    b.onclick = () => {
+      if (solved) return;
+      $$('button', mc).forEach(x => x.classList.remove('no'));
+      if (o.ok) { solved = true; b.classList.add('ok'); fbSet(f, 'ok', o.fb || 'Richtig.'); onSolved && onSolved(); }
+      else { b.classList.add('no'); fbSet(f, 'no', o.fb || 'Überlege nochmals.'); opts.onWrong && opts.onWrong(); }
+    };
+    mc.appendChild(b);
+  });
+  container.appendChild(box);
+  return box;
+}
+
+/* Teilschritte, immer nur der nächste sichtbar */
+function guidedSeq(container, steps) {
+  let i = 0;
+  const next = () => {
+    if (i >= steps.length) { container.appendChild(h('<p class="muted small">Alle Schritte gelöst. Trage das Ergebnis oben ein.</p>')); return; }
+    const s = steps[i], n = i + 1;
+    const r = h(`<div class="gstep"><span>${n}. ${s.q}</span><input class="in-num" inputmode="decimal" autocomplete="off" aria-label="Teilschritt ${n}">${s.unit ? `<span class="unit">${s.unit}</span>` : ''}<button class="btn sm" type="button">Prüfen</button><span class="small" aria-live="polite"></span></div>`);
+    const inp = $('input', r), b = $('button', r), out = $('span.small', r); let tries = 0;
+    const go = () => {
+      const v = parseNum(inp.value);
+      if (v == null) { out.textContent = 'Schreibe eine Zahl.'; return; }
+      if (eq(v, s.ans)) { inp.classList.add('good'); inp.disabled = true; b.remove(); out.textContent = 'Stimmt.'; i++; next(); }
+      else { tries++; inp.classList.add('bad'); out.textContent = tries >= 3 ? `Es ist ${fmtNum(s.ans)}.` : 'Noch nicht. Rechne nochmals.'; }
+    };
+    b.onclick = go; inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); go(); } });
+    inp.addEventListener('input', () => inp.classList.remove('bad'));
+    container.appendChild(r); inp.focus();
+  };
+  next();
+}
+
+function modal(html, buttons) {
+  const bg = h(`<div class="modalbg" role="dialog" aria-modal="true"><div class="modal">${html}<div class="choices" style="justify-content:flex-end;margin-top:18px"></div></div></div>`);
+  buttons.forEach(b => { const btn = h(`<button class="btn ${b.cls || ''}" type="button">${b.label}</button>`); btn.onclick = () => { bg.remove(); b.fn && b.fn(); }; $('.choices', bg).appendChild(btn); });
+  document.body.appendChild(bg); $('button', bg).focus();
+}
+
+/* ============ Ablauf: ein Lernschritt pro Bildschirm ============ */
+const STATIONS = [
+  { id: 1, title: 'Gleichmässig verteilen' },
+  { id: 2, title: 'Zusammenhänge entdecken' },
+  { id: 3, title: 'Mit Wertetabellen arbeiten' },
+  { id: 4, title: 'Umgekehrte Proportionalität im Alltag' },
+  { id: 5, title: 'Proportional oder umgekehrt proportional?' },
+  { id: 6, title: 'Selbstständig üben' },
+  { id: 7, title: 'Vertiefung: Grafische Darstellung', optional: true }
+];
+const BUILD = {};
+let RUN = null;
+const main = $('#main');
+
+function openStation(sid) {
+  const s = st(sid);
+  const steps = BUILD[sid]();
+  RUN = { sid, steps, idx: Math.min(s.step || 0, steps.length - 1) };
+  location.hash = '#/s' + sid;
+  showStep();
+}
+function showStep() {
+  const R = RUN, step = R.steps[R.idx], S = st(R.sid);
+  S.step = R.idx; save();
+  R.ctrl = {}; R.level = 0; R.attempts = 0; R.done = !!S.c[stepKey()];
+  $('#homeBtn').hidden = false; $('#prog').hidden = false; $('#bottom').hidden = false;
+  $('#stName').textContent = STATIONS.find(x => x.id === R.sid).title;
+  $('#progBar').style.width = Math.round((R.idx + 1) / R.steps.length * 100) + '%';
+  $('#progTxt').textContent = `Schritt ${R.idx + 1} von ${R.steps.length}`;
+  main.innerHTML = '';
+  const wrap = h(`<section><h1>${step.title}</h1>${step.task ? `<p class="task">${step.task}</p>` : ''}<div class="body"></div><div class="fb" hidden aria-live="polite"></div><div class="help" hidden></div></section>`);
+  main.appendChild(wrap);
+  R.fbEl = $('.fb', wrap); R.helpEl = $('.help', wrap);
+  const api = {
+    complete(msg) { if (msg) fbSet(R.fbEl, 'ok', msg); S.c[stepKey()] = 1; save(); R.done = true; updateBottom(); if (!step.info) $('#bNext').focus({ preventScroll: true }); },
+    fb(type, msg) { fbSet(R.fbEl, type, msg); },
+    clearFb() { R.fbEl.hidden = true; },
+    wrong() { wrong(); },
+    get done() { return R.done; }
+  };
+  R.ctrl = step.render($('.body', wrap), api) || {};
+  if (step.info) api.complete();
+  wrap.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.body input') && R.ctrl.check && !R.done) { e.preventDefault(); doCheck(); } });
+  updateBottom();
+  window.scrollTo(0, 0);
+}
+function stepKey() { const s = RUN.steps[RUN.idx]; return s.key || ('i' + RUN.idx); }
+function updateBottom() {
+  const R = RUN, last = R.idx === R.steps.length - 1;
+  const vis = (el, v) => el.classList.toggle('inv', !v);
+  vis($('#bHelp'), !!R.ctrl.hint && !R.done);
+  $('#bHelp').disabled = R.level >= 3;
+  vis($('#bCheck'), !!R.ctrl.check && !R.done);
+  vis($('#bNext'), R.done);
+  $('#bNext').textContent = last ? 'Station abschliessen' : 'Weiter';
+  $('#bBack').textContent = R.idx === 0 ? 'Zur Übersicht' : 'Zurück';
+}
+function wrong() {
+  const R = RUN; R.attempts++;
+  if (R.attempts === 3 && R.ctrl.sol) {
+    R.helpEl.hidden = false;
+    const b = h('<button class="linkbtn" type="button">Lösungsweg anzeigen</button>');
+    b.onclick = () => { b.replaceWith(h(`<div class="hint"><span class="hk">Lösungsweg</span><div>${R.ctrl.sol()}</div><p class="muted small">Trage das Ergebnis selbst ein und überprüfe.</p></div>`)); };
+    R.helpEl.appendChild(b);
+  }
+}
+function doCheck() {
+  const R = RUN; if (!R.ctrl.check || R.done) return;
+  const r = R.ctrl.check(); if (!r) return;
+  if (r.ok) { RUN.steps[RUN.idx].onDone && RUN.steps[RUN.idx].onDone(); const api = { }; fbSet(R.fbEl, 'ok', r.msg || 'Richtig.'); st(R.sid).c[stepKey()] = 1; save(); R.done = true; $$('.body input', main).forEach(x => x.disabled = true); updateBottom(); $('#bNext').focus({ preventScroll: true }); }
+  else { wrong(); fbSet(R.fbEl, r.type || 'no', r.msg); }
+}
+$('#bCheck').onclick = doCheck;
+$('#bHelp').onclick = () => {
+  const R = RUN; if (!R.ctrl.hint || R.level >= 3) return;
+  R.level++;
+  const hs = R.ctrl.hint(R.level);
+  if (!hs) { R.level = 3; updateBottom(); return; }
+  R.helpEl.hidden = false;
+  const titles = ['', 'Hilfe 1 · Denkimpuls', 'Hilfe 2 · Bild und Tabelle', 'Hilfe 3 · Schritt für Schritt'];
+  const box = h(`<div class="hint"><span class="hk">${titles[R.level]}</span><div class="hc"></div></div>`);
+  const sol = $('.linkbtn', R.helpEl);
+  sol ? R.helpEl.insertBefore(box, sol) : R.helpEl.appendChild(box);
+  const hc = $('.hc', box);
+  if (typeof hs === 'string') hc.innerHTML = hs; else { hc.innerHTML = hs.html || ''; if (hs.steps) guidedSeq(hc, hs.steps); }
+  updateBottom();
+  box.scrollIntoView({ block: 'nearest' });
+};
+$('#bNext').onclick = () => {
+  const R = RUN; if (!R.done) return;
+  if (R.idx < R.steps.length - 1) { R.idx++; showStep(); }
+  else { const S = st(R.sid); if (R.steps[R.idx].finish) R.steps[R.idx].finish(); else { S.done = true; S.step = 0; save(); } goHome(); }
+};
+$('#bBack').onclick = () => { const R = RUN; if (R.idx > 0) { R.idx--; showStep(); } else goHome(); };
+$('#homeBtn').onclick = goHome;
+
+function goHome() {
+  RUN = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  $('#homeBtn').hidden = true; $('#prog').hidden = true; $('#bottom').hidden = true;
+  $('#stName').textContent = 'Umgekehrt proportional';
+  main.innerHTML = '';
+  const item = s => { const S = st(s.id); return `<button class="item" type="button" data-id="${s.id}"><span class="n">${s.optional ? '+' : s.id}</span><span class="t">${s.title}${s.optional ? '<br><span class="opt">freiwillig</span>' : ''}${!S.done && S.step > 0 ? '<br><span class="opt">begonnen – du machst bei Schritt ' + (S.step + 1) + ' weiter</span>' : ''}</span>${S.done ? '<span class="ck" aria-label="abgeschlossen">✓</span>' : ''}</button>`; };
+  const v = h(`<section>
+    <h1>Umgekehrt proportional</h1>
+    <p class="intro">Hier erforschst du Zusammenhänge wie diesen: Je mehr Gruppen, desto weniger Steine in jeder Gruppe. Du verteilst, beobachtest und findest heraus, was dabei immer gleich bleibt.</p>
+    <div class="list">${STATIONS.filter(s => !s.optional).map(item).join('')}<div class="sep"></div>${STATIONS.filter(s => s.optional).map(item).join('')}</div>
+    <p style="margin-top:34px"><button class="linkbtn" type="button" id="resetBtn">Fortschritt zurücksetzen</button></p></section>`);
+  main.appendChild(v);
+  $$('.item', v).forEach(b => b.onclick = () => openStation(+b.dataset.id));
+  $('#resetBtn', v).onclick = () => modal('<h2>Fortschritt zurücksetzen?</h2><p>Alles, was du auf diesem Gerät bearbeitet hast, wird gelöscht.</p>', [{ label: 'Abbrechen' }, { label: 'Zurücksetzen', cls: 'pri', fn: () => { P = fresh(); save(); goHome(); } }]);
+  window.scrollTo(0, 0);
+}
+/* ============ Aufgaben-Bausteine ============ */
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+function rel(x1, x2) {
+  if (eq(x1, x2)) return { t: 'same' };
+  const q = x2 / x1;
+  if (q > 1 && eq(q, Math.round(q))) return { t: 'mul', k: Math.round(q) };
+  const q2 = x1 / x2;
+  if (q2 > 1 && eq(q2, Math.round(q2))) return { t: 'div', k: Math.round(q2) };
+  return { t: 'other' };
+}
+const opLab = r => r.t === 'mul' ? '× ' + r.k : r.t === 'div' ? '÷ ' + r.k : '';
+const opInv = r => r.t === 'mul' ? '÷ ' + r.k : r.t === 'div' ? '× ' + r.k : '';
+
+/* Rückmeldung bei falschem Wert in einem umgekehrt proportionalen Paar.
+   Bekanntes Paar (x1,y1), gesucht y zu x2. names: {x, y} = Bezeichnungen der Grössen */
+function diagInv(u, x1, y1, x2, names) {
+  const P = x1 * y1, want = P / x2, r = rel(x1, x2);
+  if (eq(u, want)) return null;
+  if (eq(u, y1)) return `Du hast den Wert nicht verändert. ${cap(names.x)} hat sich aber von ${fmtNum(x1)} auf ${fmtNum(x2)} verändert.`;
+  if (r.t === 'mul' && eq(u, y1 * r.k)) return `Du hast mal ${r.k} gerechnet – wie bei der direkten Proportionalität. Hier ist es umgekehrt: ${cap(names.x)} wurde mit ${r.k} multipliziert. Deshalb wird ${names.y} durch ${r.k} dividiert.`;
+  if (r.t === 'div' && eq(u, y1 / r.k)) return `Du hast durch ${r.k} geteilt – wie bei der direkten Proportionalität. Hier ist es umgekehrt: ${cap(names.x)} wurde durch ${r.k} dividiert. Deshalb wird ${names.y} mit ${r.k} multipliziert.`;
+  if (eq(u, y1 - (x2 - x1)) || eq(u, y1 + (x1 - x2)) || eq(u, y1 + (x2 - x1))) return `Du hast ${names.y} um ${fmtNum(Math.abs(x2 - x1))} verändert. Plus- und Minusrechnen hilft hier nicht. ${r.t !== 'other' ? `Mit welcher Zahl wurde ${names.x} ${r.t === 'mul' ? 'multipliziert' : 'dividiert'}?` : 'Was bleibt immer gleich?'}`;
+  return `Überprüfe das Produkt: ${fmtNum(x2)} × ${fmtNum(u)} = ${fmtNum(x2 * u)}. Es muss gleich bleiben wie ${fmtNum(x1)} × ${fmtNum(y1)} = ${fmtNum(P)}.`;
+}
+/* Hilfen für ein Paar */
+function hintsInv(x1, y1, x2, c) {
+  const P = x1 * y1, want = P / x2, r = rel(x1, x2);
+  const cols = { headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB };
+  if (r.t !== 'other') {
+    return {
+      h1: `${c.constTxt ? 'Was bleibt gleich? ' + c.constTxt + '<br>' : ''}Mit welcher Zahl wurde ${c.nameX} ${r.t === 'mul' ? 'multipliziert' : 'dividiert'}?`,
+      h2: vtHTML(Object.assign({ rows: [{ a: x1, b: y1 }, { a: x2, b: null, hl: true }], arrows: [{ from: 0, to: 1, l: opLab(r), r: opInv(r) }], compact: true }, cols)) + `<p class="small muted" style="margin-top:8px">Links und rechts stehen entgegengesetzte Rechnungen.</p>` + (c.stones && x2 <= 24 && Number.isInteger(want) ? `<div style="margin-top:8px">${groupsHTML(x2, want, { noLabel: true })}</div>` : ''),
+      steps: [{ q: `${fmtNum(x1)} ${r.t === 'mul' ? '×' : '÷'} ? = ${fmtNum(x2)}`, ans: r.k }, { q: `${fmtNum(y1)} ${r.t === 'mul' ? '÷' : '×'} ${r.k} = `, ans: want, unit: c.unitB }],
+      sol: `${cap(c.nameX)} wird ${r.t === 'mul' ? 'mit' : 'durch'} ${r.k} ${r.t === 'mul' ? 'multipliziert' : 'dividiert'}: ${fmtNum(x1)} ${r.t === 'mul' ? '×' : '÷'} ${r.k} = ${fmtNum(x2)}. Also wird ${c.nameY} ${r.t === 'mul' ? 'durch' : 'mit'} ${r.k} ${r.t === 'mul' ? 'dividiert' : 'multipliziert'}: ${fmtNum(y1)} ${r.t === 'mul' ? '÷' : '×'} ${r.k} = ${fmtNum(want)}${c.unitB ? ' ' + c.unitB : ''}.`,
+      ok: `${fmtNum(x1)} ${r.t === 'mul' ? '×' : '÷'} ${r.k} = ${fmtNum(x2)} und ${fmtNum(y1)} ${r.t === 'mul' ? '÷' : '×'} ${r.k} = ${fmtNum(want)}. Das Produkt bleibt ${fmtNum(P)}.`
+    };
+  }
+  return {
+    h1: `Was bleibt immer gleich? ${c.constTxt || ''} Berechne zuerst das Produkt ${fmtNum(x1)} × ${fmtNum(y1)}.`,
+    h2: vtHTML(Object.assign({ rows: [{ a: x1, b: y1 }, { a: x2, b: null, hl: true }], compact: true }, cols)) + `<p style="margin-top:8px">${fmtNum(x1)} × ${fmtNum(y1)} = ${fmtNum(P)}. Auch ${fmtNum(x2)} × ? muss ${fmtNum(P)} ergeben.</p>`,
+    steps: [{ q: `${fmtNum(x1)} × ${fmtNum(y1)} = `, ans: P }, { q: `${fmtNum(P)} ÷ ${fmtNum(x2)} = `, ans: want, unit: c.unitB }],
+    sol: `Das Produkt bleibt gleich: ${fmtNum(x1)} × ${fmtNum(y1)} = ${fmtNum(P)}. Also: ${fmtNum(P)} ÷ ${fmtNum(x2)} = ${fmtNum(want)}${c.unitB ? ' ' + c.unitB : ''}.`,
+    ok: `${fmtNum(x2)} × ${fmtNum(want)} = ${fmtNum(P)}, also gleich wie ${fmtNum(x1)} × ${fmtNum(y1)}.`
+  };
+}
+
+/* ---- Aufgabe: ein fehlender Wert (umgekehrt proportional) ----
+   spec: {title, text, headA, headB, unitA, unitB, nameX, nameY, constTxt, x1, y1, x2, askA (gesucht ist x), choose, stones} */
+function invStep(spec) {
+  return {
+    title: spec.title || 'Aufgabe', task: spec.text, key: spec.key,
+    render(body, api) {
+      const c = spec;
+      const askA = !!c.askA;
+      const x2 = askA ? c.x1 * c.y1 / c.y2 : c.x2, y2 = c.x1 * c.y1 / x2;
+      let stage = c.choose ? 0 : 2;
+      const lay = h(`<div class="cols"><div class="act"></div><div class="tab"></div></div>`);
+      body.appendChild(lay);
+      const act = $('.act', lay), tab = $('.tab', lay);
+      const cols = { headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB };
+      const r = rel(c.x1, x2);
+      function draw() {
+        const keep = $('input', tab) ? $('input', tab).value : '';
+        const arrows = stage >= 1 ? [{ from: 0, to: 1, l: opLab(r), r: stage >= 2 && c.choose ? opInv(r) : null }] : [];
+        renderTable(arrows);
+        const i = $('input', tab); if (i) { i.value = keep; i.disabled = stage < 2; }
+      }
+      function renderTable(arrows) {
+        tab.innerHTML = vtHTML(Object.assign({ rows: [{ a: c.x1, b: c.y1 }, askA ? { a: null, aIn: true, b: c.y2, hl: true } : { a: x2, b: null, bIn: true, hl: true }], arrows }, cols));
+      }
+      if (c.stones) act.insertAdjacentHTML('beforeend', `<p class="lbl">${fmtNum(c.x1)} Gruppen mit je ${fmtNum(c.y1)}</p>${groupsHTML(c.x1, c.y1, { noLabel: true })}`);
+      if (c.choose) {
+        const q1 = h('<div style="margin-top:14px"></div>'); act.appendChild(q1);
+        const wrongOp1 = r.t === 'mul' ? ['+ ' + fmtNum(x2 - c.x1), '÷ ' + r.k] : ['− ' + fmtNum(c.x1 - x2), '× ' + r.k];
+        mcQuestion(q1, `Wie verändert sich ${c.nameX}?`, shuffle([{ t: opLab(r), ok: true, fb: `Genau: ${fmtNum(c.x1)} ${opLab(r)} = ${fmtNum(x2)}.` }, { t: wrongOp1[0], fb: `Das stimmt zwar bei den Zahlen. Wir suchen aber eine Mal- oder Geteilt-Rechnung: ${fmtNum(c.x1)} ${r.t === 'mul' ? '×' : '÷'} ? = ${fmtNum(x2)}` }, { t: wrongOp1[1], fb: r.t === 'mul' ? `${fmtNum(c.x2)} ist mehr als ${fmtNum(c.x1)}. Es wird also grösser.` : `${fmtNum(c.x2)} ist weniger als ${fmtNum(c.x1)}. Es wird also kleiner.` }]), () => {
+          stage = 1; draw();
+          q1.innerHTML = `<p class="small muted" style="margin:0">✓ Wie verändert sich ${c.nameX}? <b style="color:var(--ink)">${opLab(r)}</b></p>`;
+          const q2 = h('<div style="margin-top:18px"></div>'); act.appendChild(q2);
+          mcQuestion(q2, `Welche Rechnung passt für ${c.nameY}?`, shuffle([{ t: opInv(r), ok: true, fb: 'Genau: Die entgegengesetzte Rechnung. Rechne jetzt den Wert aus und trage ihn in die Tabelle ein.' }, { t: opLab(r), fb: `Das wäre direkt proportional. Hier gilt: Wird ${c.nameX} ${r.t === 'mul' ? 'grösser' : 'kleiner'}, wird ${c.nameY} ${r.t === 'mul' ? 'kleiner' : 'grösser'}.` }, { t: (r.t === 'mul' ? '− ' : '+ ') + fmtNum(Math.abs(c.x1 - x2)), fb: 'Plus- und Minusrechnen hilft hier nicht. Gesucht ist die entgegengesetzte Mal- oder Geteilt-Rechnung.' }]), () => { stage = 2; draw(); q2.innerHTML = `<p class="small muted" style="margin:0">✓ Welche Rechnung passt für ${c.nameY}? <b style="color:var(--ink)">${opInv(r)}</b></p><p style="margin-top:14px;font-weight:600">Rechne jetzt den Wert aus und trage ihn in die Tabelle ein.</p>`; const i = $('input', tab); i && i.focus(); }, { onWrong: api.wrong });
+        }, { onWrong: api.wrong });
+      } else if (c.extraHTML) act.insertAdjacentHTML('beforeend', c.extraHTML);
+      draw();
+      const H = askA ? hintsAskA() : hintsInv(c.x1, c.y1, x2, c);
+      function hintsAskA() {
+        const P = c.x1 * c.y1;
+        return { h1: `Was bleibt gleich? ${c.constTxt || ''} Berechne das Produkt ${fmtNum(c.x1)} × ${fmtNum(c.y1)}.`, h2: vtHTML(Object.assign({ rows: [{ a: c.x1, b: c.y1 }, { a: null, b: c.y2, hl: true }], arrows: rel(c.y1, c.y2).t !== 'other' ? [{ from: 0, to: 1, l: opInv(rel(c.y1, c.y2)), r: opLab(rel(c.y1, c.y2)) }] : [], compact: true }, cols)), steps: [{ q: `${fmtNum(c.x1)} × ${fmtNum(c.y1)} = `, ans: P }, { q: `${fmtNum(P)} ÷ ${fmtNum(c.y2)} = `, ans: x2, unit: c.unitA }], sol: `Das Produkt bleibt gleich: ${fmtNum(c.x1)} × ${fmtNum(c.y1)} = ${fmtNum(P)}. ${fmtNum(P)} ÷ ${fmtNum(c.y2)} = ${fmtNum(x2)}${c.unitA ? ' ' + c.unitA : ''}.`, ok: `${fmtNum(x2)} × ${fmtNum(c.y2)} = ${fmtNum(P)}.` };
+      }
+      return {
+        check() {
+          if (stage < 2) return { ok: false, type: 'info', msg: 'Beantworte zuerst die Fragen links.' };
+          const i = $('input', tab); const v = parseNum(i.value);
+          if (!i.value.trim()) return { ok: false, type: 'info', msg: 'Trage zuerst einen Wert in die Tabelle ein.' };
+          if (v == null) return { ok: false, msg: 'Schreibe eine Zahl, zum Beispiel 12 oder 1,5.' };
+          const want = askA ? x2 : y2;
+          if (eq(v, want)) { i.classList.add('good'); return { ok: true, msg: H.ok }; }
+          i.classList.add('bad');
+          return { ok: false, msg: askA ? diagInv(v, c.y1, c.x1, c.y2, { x: c.nameY, y: c.nameX }) : diagInv(v, c.x1, c.y1, x2, { x: c.nameX, y: c.nameY }) };
+        },
+        hint(l) { return l === 1 ? H.h1 : l === 2 ? H.h2 : { html: '<p>Löse einen Schritt nach dem anderen.</p>', steps: H.steps }; },
+        sol: () => H.sol
+      };
+    }
+  };
+}
+
+/* ---- Aufgabe: Wertetabelle mit mehreren Lücken ----
+   spec: {title, text, headA, headB, unitA, unitB, nameX, nameY, constTxt, P, rows:[{a,b,aIn,bIn}]} */
+function tableStep(spec) {
+  return {
+    title: spec.title || 'Wertetabelle ergänzen', task: spec.text, key: spec.key,
+    render(body, api) {
+      const c = spec, P = c.P;
+      const cols = { headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB };
+      const tab = h('<div></div>'); body.appendChild(tab);
+      tab.innerHTML = vtHTML(Object.assign({ rows: c.rows.map(r => ({ a: r.aIn ? null : r.a, b: r.bIn ? null : r.b, aIn: r.aIn, bIn: r.bIn })) }, cols));
+      $$('input', tab).forEach(x => x.addEventListener('input', () => x.classList.remove('bad')));
+      const solved = {};
+      const given = () => c.rows.map((r, i) => ({ r, i })).filter(o => (!o.r.aIn && !o.r.bIn) || solved[o.i]);
+      function firstOpen() { const x = $$('input', tab).find(i => !solved[+i.dataset.k.slice(1).split('-')[0]]); return x; }
+      function ctx(inp) {
+        const [ri, t] = inp.dataset.k.slice(1).split('-'); const row = c.rows[+ri];
+        const g = given(); let best = g[0].r, bs = -1;
+        g.forEach(o => { const a = o.r.a, b = o.r.b; const rr = t === 'b' ? rel(a, row.a) : rel(b, row.b); const s = rr.t === 'other' ? 1 : 3 - (rr.k > 4 ? 1 : 0); if (s > bs) { bs = s; best = o.r; } });
+        return { row, t, ref: best };
+      }
+      const hints = inp => { const { row, t, ref } = ctx(inp); return t === 'b' ? hintsInv(ref.a, ref.b, row.a, c) : hintsInv(ref.b, ref.a, row.b, Object.assign({}, c, { headA: c.headB, headB: c.headA, unitA: c.unitB, unitB: c.unitA, nameX: c.nameY, nameY: c.nameX })); };
+      return {
+        check() {
+          let msg = null, empty = false, all = true;
+          $$('input', tab).forEach(inp => {
+            if (inp.disabled) return;
+            const [ri, t] = inp.dataset.k.slice(1).split('-'); const row = c.rows[+ri];
+            const want = t === 'b' ? row.b : row.a;
+            if (!inp.value.trim()) { empty = true; all = false; return; }
+            const v = parseNum(inp.value);
+            if (v != null && eq(v, want)) { inp.classList.add('good'); inp.disabled = true; solved[+ri] = true; return; }
+            all = false; inp.classList.add('bad');
+            if (!msg) { const { ref } = ctx(inp); msg = v == null ? 'Schreibe eine Zahl.' : (t === 'b' ? diagInv(v, ref.a, ref.b, row.a, { x: c.nameX, y: c.nameY }) : diagInv(v, ref.b, ref.a, row.b, { x: c.nameY, y: c.nameX })); }
+          });
+          if (all) return { ok: true, msg: `In jeder Zeile ergibt das Produkt ${fmtNum(P)}.` };
+          if (msg) return { ok: false, msg };
+          return { ok: false, type: 'info', msg: Object.keys(solved).length ? 'Ein Teil stimmt schon. Fülle noch die leeren Felder aus.' : 'Fülle zuerst die leeren Felder aus.' };
+        },
+        hint(l) { const inp = firstOpen(); if (!inp) return null; const H = hints(inp); return l === 1 ? H.h1 : l === 2 ? H.h2 : { html: '<p>Für das nächste leere Feld:</p>', steps: H.steps }; },
+        sol: () => `Das Produkt bleibt ${fmtNum(P)}.<br>` + c.rows.filter(r => r.aIn || r.bIn).map(r => r.bIn ? `${fmtNum(P)} ÷ ${fmtNum(r.a)} = ${fmtNum(r.b)}` : `${fmtNum(P)} ÷ ${fmtNum(r.b)} = ${fmtNum(r.a)}`).join('<br>')
+      };
+    }
+  };
+}
+
+/* ---- Aufgabe: Fehler in einer Wertetabelle finden ---- */
+function errorStep(spec) {
+  return {
+    title: spec.title || 'Fehler finden', task: spec.text, key: spec.key,
+    render(body, api) {
+      const c = spec, P = c.P; let sel = null;
+      const cols = { headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB };
+      const tab = h('<div></div>'), pick = h('<div style="margin-top:18px"></div>'); body.appendChild(tab); body.appendChild(pick);
+      function draw() {
+        tab.innerHTML = vtHTML(Object.assign({ rows: c.rows.map((r, i) => i === sel ? { a: r.a, bIn: true, hl: true } : { a: r.a, b: r.b }) }, cols));
+        pick.innerHTML = `<p class="lbl">Welche Zeile ist falsch? Tippe darauf.</p><div class="choices">${c.rows.map((r, i) => `<button class="btn sm ${i === sel ? 'sel' : ''}" type="button" data-i="${i}">${fmtNum(r.a)}${c.unitA ? ' ' + c.unitA : ''}</button>`).join('')}</div>`;
+        $$('[data-i]', pick).forEach(b => b.onclick = () => { sel = +b.dataset.i; api.clearFb(); draw(); const i = $('input', tab); i && i.focus(); });
+      }
+      draw();
+      return {
+        check() {
+          if (sel == null) return { ok: false, type: 'info', msg: 'Tippe zuerst auf die Zeile, die du für falsch hältst.' };
+          const r = c.rows[sel];
+          if (sel !== c.wrong) return { ok: false, msg: `Prüfe: ${fmtNum(r.a)} × ${fmtNum(r.b)} = ${fmtNum(r.a * r.b)}. Das passt zu ${fmtNum(P)}. Diese Zeile stimmt.` };
+          const i = $('input', tab);
+          if (!i.value.trim()) return { ok: false, type: 'info', msg: `Richtig erkannt: ${fmtNum(r.a)} × ${fmtNum(r.b)} = ${fmtNum(r.a * r.b)}, nicht ${fmtNum(P)}. Trage jetzt den richtigen Wert ein.` };
+          const v = parseNum(i.value), want = P / r.a;
+          if (v != null && eq(v, want)) return { ok: true, msg: `Verbessert: ${fmtNum(r.a)} × ${fmtNum(want)} = ${fmtNum(P)}.` };
+          i.classList.add('bad');
+          return { ok: false, msg: v == null ? 'Schreibe eine Zahl.' : `Prüfe: ${fmtNum(r.a)} × ${fmtNum(v)} = ${fmtNum(r.a * v)}. Es muss ${fmtNum(P)} ergeben.` };
+        },
+        hint(l) {
+          if (l === 1) return 'Was bleibt in jeder Zeile gleich? Berechne für jede Zeile das Produkt der beiden Werte.';
+          if (l === 2) return `<table class="simple">${c.rows.map((r, i) => `<tr><td>${fmtNum(r.a)} × ${fmtNum(r.b)}</td><td>= ${i === 0 ? fmtNum(r.a * r.b) : '?'}</td></tr>`).join('')}</table>`;
+          return { html: '<p>Rechne Zeile für Zeile:</p>', steps: c.rows.map(r => ({ q: `${fmtNum(r.a)} × ${fmtNum(r.b)} = `, ans: r.a * r.b })) };
+        },
+        sol: () => { const r = c.rows[c.wrong]; return `Falsch ist die Zeile mit ${fmtNum(r.a)}: ${fmtNum(r.a)} × ${fmtNum(r.b)} = ${fmtNum(r.a * r.b)}. Richtig ist ${fmtNum(P)} ÷ ${fmtNum(r.a)} = ${fmtNum(P / r.a)}.`; }
+      };
+    }
+  };
+}
+
+/* ---- Aufgabe: Rechenpfeile beschriften ---- */
+function arrowsStep(spec) {
+  return {
+    title: spec.title || 'Rechenpfeile beschriften', task: spec.text, key: spec.key,
+    render(body, api) {
+      const c = spec; let L = null, R = null;
+      const cols = { headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB };
+      const tab = h('<div></div>'), ch = h('<div style="margin-top:20px"></div>'); body.appendChild(tab); body.appendChild(ch);
+      const r = rel(c.rows[0].a, c.rows[1].a);
+      const opts = shuffle(['× ' + r.k, '÷ ' + r.k, '+ ' + fmtNum(Math.abs(c.rows[1].a - c.rows[0].a)), '− ' + fmtNum(Math.abs(c.rows[1].b - c.rows[0].b))]);
+      function draw() {
+        tab.innerHTML = vtHTML(Object.assign({ rows: c.rows.map(x => ({ a: x.a, b: x.b })), arrows: [{ from: 0, to: 1, l: L || '?', r: R || '?' }] }, cols));
+        ch.innerHTML = `<p class="lbl">Linker Pfeil (${c.headA})</p><div class="choices" data-s="L">${opts.map(o => `<button class="btn sm ${o === L ? 'sel' : ''}" type="button">${o}</button>`).join('')}</div><p class="lbl" style="margin-top:14px">Rechter Pfeil (${c.headB})</p><div class="choices" data-s="R">${opts.map(o => `<button class="btn sm ${o === R ? 'sel' : ''}" type="button">${o}</button>`).join('')}</div>`;
+        $$('[data-s] button', ch).forEach(b => b.onclick = () => { if (b.parentElement.dataset.s === 'L') L = b.textContent; else R = b.textContent; draw(); });
+      }
+      draw();
+      const wantL = opLab(r), wantR = opInv(r);
+      return {
+        check() {
+          if (!L || !R) return { ok: false, type: 'info', msg: 'Wähle für beide Pfeile eine Rechnung.' };
+          if (L === wantL && R === wantR) return { ok: true, msg: `Links ${wantL}, rechts ${wantR}: entgegengesetzte Rechnungen.` };
+          if (L !== wantL) return { ok: false, msg: `Linker Pfeil: Wie kommst du von ${fmtNum(c.rows[0].a)} zu ${fmtNum(c.rows[1].a)} mit einer Mal- oder Geteilt-Rechnung?` };
+          if (R === wantL) return { ok: false, msg: 'Rechts steht dieselbe Rechnung wie links. Das wäre direkt proportional. Hier braucht es die entgegengesetzte Rechnung.' };
+          return { ok: false, msg: `Rechter Pfeil: Wie kommst du von ${fmtNum(c.rows[0].b)} zu ${fmtNum(c.rows[1].b)}? Plus und Minus passen hier nicht.` };
+        },
+        hint(l) { return l === 1 ? 'Rechne zuerst links: Mit welcher Zahl wird die Anzahl multipliziert oder dividiert?' : l === 2 ? `${fmtNum(c.rows[0].a)} ${wantL} = ${fmtNum(c.rows[1].a)}. Rechts steht bei umgekehrt proportionalen Zusammenhängen immer die entgegengesetzte Rechnung.` : { html: '', steps: [{ q: `${fmtNum(c.rows[0].a)} ${r.t === 'mul' ? '×' : '÷'} ? = ${fmtNum(c.rows[1].a)}`, ans: r.k }, { q: `${fmtNum(c.rows[0].b)} ${r.t === 'mul' ? '÷' : '×'} ${r.k} = `, ans: c.rows[1].b }] }; },
+        sol: () => `Links: ${wantL}. Rechts: ${wantR}.`
+      };
+    }
+  };
+}
+
+/* ---- Aufgabe: konstantes Produkt bestimmen ---- */
+function productStep(spec) {
+  return {
+    title: spec.title || 'Was bleibt gleich?', task: spec.text, key: spec.key,
+    render(body, api) {
+      const c = spec, P = c.rows[0].a * c.rows[0].b;
+      body.insertAdjacentHTML('beforeend', `<div class="cols"><div>${vtHTML({ rows: c.rows, headA: c.headA, headB: c.headB, unitA: c.unitA, unitB: c.unitB })}</div><div><p class="lbl">Produkt der beiden Werte in jeder Zeile</p><p style="font-size:22px;font-weight:600">Produkt = <input class="in-num" inputmode="decimal" aria-label="Produkt"></p>${c.ask ? `<p class="small muted">${c.ask}</p>` : ''}</div></div>`);
+      return {
+        check() {
+          const i = $('input', body), v = parseNum(i.value);
+          if (!i.value.trim()) return { ok: false, type: 'info', msg: 'Trage das Produkt ein.' };
+          if (v != null && eq(v, P)) return { ok: true, msg: `In jeder Zeile ist das Produkt ${fmtNum(P)}. ${c.okMsg || ''}` };
+          i.classList.add('bad');
+          const sum = c.rows[0].a + c.rows[0].b;
+          if (v != null && eq(v, sum)) return { ok: false, msg: 'Du hast die beiden Werte addiert. Gesucht ist das Produkt: Multipliziere die beiden Werte einer Zeile.' };
+          return { ok: false, msg: `Multipliziere die beiden Werte einer Zeile, zum Beispiel ${fmtNum(c.rows[0].a)} × ${fmtNum(c.rows[0].b)}.` };
+        },
+        hint(l) { return l === 1 ? 'Produkt heisst: das Ergebnis einer Malrechnung.' : l === 2 ? `Erste Zeile: ${fmtNum(c.rows[0].a)} × ${fmtNum(c.rows[0].b)} = ?` : { steps: [{ q: `${fmtNum(c.rows[0].a)} × ${fmtNum(c.rows[0].b)} = `, ans: P }] }; },
+        sol: () => c.rows.map(r => `${fmtNum(r.a)} × ${fmtNum(r.b)} = ${fmtNum(r.a * r.b)}`).join('<br>')
+      };
+    }
+  };
+}
+
+/* ---- Aufgabe: Auswahlfrage mit Begründung ---- */
+function mcStep(spec) {
+  return {
+    title: spec.title || 'Frage', task: spec.text, key: spec.key,
+    render(body, api) {
+      if (spec.html) body.insertAdjacentHTML('beforeend', `<div style="margin-bottom:20px">${spec.html}</div>`);
+      mcQuestion(body, spec.q, spec.shuffle ? shuffle(spec.options) : spec.options, () => api.complete(), { onWrong: api.wrong });
+      return spec.hints ? { hint: l => spec.hints[l - 1] || null } : {};
+    }
+  };
+}
+/* Aussage beurteilen: proportional / umgekehrt / keines */
+const KIND = { p: 'Proportional', u: 'Umgekehrt proportional', k: 'Keines von beidem' };
+function judgeStep(spec) {
+  return mcStep({
+    title: spec.title || 'Aussage beurteilen', key: spec.key, text: 'Welcher Zusammenhang ist das?',
+    html: `<p class="box" style="font-size:21px;font-weight:600">«${spec.s}»</p>`, q: 'Wähle eine Antwort.',
+    options: ['p', 'u', 'k'].map(x => ({ t: KIND[x], ok: x === spec.a, fb: x === spec.a ? spec.why : (spec.no && spec.no[x]) || spec.hintNo || 'Überlege nochmals: Wird verdoppelt, verdoppelt sich dann der andere Wert? Oder halbiert er sich? Oder keines von beidem?' })),
+    hints: ['Stell dir vor, du verdoppelst die erste Grösse. Was passiert mit der zweiten?', 'Proportional: doppelt – doppelt. Umgekehrt proportional: doppelt – halb. Sonst: keines von beidem.']
+  });
+}
+/* ============ Station 1: Gleichmässig verteilen ============ */
+function distData(key) { const S = st(1); S.data = S.data || {}; S.data[key] = S.data[key] || {}; return S.data[key]; }
+
+function distributeStep(o) {
+  return {
+    title: o.title, task: o.task, key: o.key,
+    render(body, api) {
+      const N = o.N, tested = distData(o.key);
+      let g = null, guess = null, pool = 0, counts = [];
+      const allInit = () => o.init.every(x => tested[x] != null);
+      const enough = () => Object.keys(tested).length >= (o.need || o.init.length);
+      const lay = h(`<div class="cols"><div class="act"></div><div class="tab"></div></div>`); body.appendChild(lay);
+      const act = $('.act', lay), tab = $('.tab', lay);
+      function list() { return allInit() && o.later ? o.init.concat(o.later) : o.init; }
+      function drawTable() {
+        tab.innerHTML = vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: list().map(x => tested[x] != null ? { a: x, b: tested[x], hl: x === g } : { a: x, b: null, bText: '', hl: x === g }) }) + `<p class="small muted center" style="margin-top:8px">Insgesamt ${N} Steine</p>`;
+      }
+      function draw() {
+        act.innerHTML = `<p class="lbl">Anzahl Gruppen wählen</p><div class="choices">${list().map(x => `<button class="btn sm ${x === g ? 'sel' : ''} ${tested[x] != null ? 'tested' : ''}" type="button" data-g="${x}" aria-label="${x} ${x === 1 ? 'Gruppe' : 'Gruppen'}${tested[x] != null ? ', schon untersucht' : ''}">${x}</button>`).join('')}</div><div class="work" style="margin-top:22px"></div>`;
+        $$('[data-g]', act).forEach(b => b.onclick = () => { g = +b.dataset.g; guess = null; api.clearFb(); draw(); });
+        const w = $('.work', act);
+        if (g == null) { w.innerHTML = `<p class="muted">${N} Steine liegen bereit.</p>${stonesSVG(N, 8)}`; }
+        else if (guess == null) {
+          w.innerHTML = `<p style="font-weight:600">Vermute zuerst: Wie viele Steine kommen in jede der ${g} ${g === 1 ? 'Gruppe' : 'Gruppen'}?</p><div class="choices" style="align-items:center"><input class="in-num" inputmode="numeric" aria-label="Vermutung"><button class="btn sm" type="button">Vermutung festhalten</button></div>`;
+          const i = $('input', w), b = $('button', w);
+          const go = () => { const v = parseNum(i.value); if (v == null) { api.fb('info', 'Schreibe deine Vermutung als Zahl.'); return; } guess = v; pool = N; counts = Array(g).fill(0); api.clearFb(); draw(); };
+          b.onclick = go; i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }); i.focus();
+        } else distArea(w);
+        drawTable();
+      }
+      function distArea(w) {
+        w.innerHTML = `<p class="small muted">Deine Vermutung: ${fmtNum(guess)} pro Gruppe</p><p class="lbl">Tippe auf eine Gruppe, um einen Stein hineinzulegen – oder ziehe einen Stein.</p>
+          <div class="pool" aria-label="${pool} Steine übrig">${pool ? Array.from({ length: pool }, () => `<span class="stone" style="display:inline-block;margin:1px">${stonesSVG(1)}</span>`).join('') : '<span class="muted small">Alle Steine sind verteilt.</span>'}</div>
+          <div class="groups" style="margin-top:14px">${counts.map((c, i) => `<button class="gbox" type="button" data-i="${i}" aria-label="Gruppe ${i + 1}: ${c} Steine. Antippen legt einen Stein hinein.">${stonesSVG(c, 4) || '<span style="height:20px"></span>'}<span class="gl">${c}</span></button>`).join('')}</div>
+          <div class="choices" style="margin-top:14px"><button class="btn sm" type="button" data-a="even">Gleichmässig verteilen</button><button class="btn sm" type="button" data-a="back">Alle zurücklegen</button></div>`;
+        const add = i => { if (pool > 0) { pool--; counts[i]++; distArea(w); evaluate(); } };
+        $$('[data-i]', w).forEach(b => b.addEventListener('click', () => add(+b.dataset.i)));
+        $$('.stone', w).forEach(s => makeDraggable(s, () => $$('[data-i]', w), t => add(+t.dataset.i)));
+        $('[data-a=even]', w).onclick = () => { counts = Array(g).fill(N / g); pool = 0; distArea(w); evaluate(); };
+        $('[data-a=back]', w).onclick = () => { counts = Array(g).fill(0); pool = N; api.clearFb(); distArea(w); };
+      }
+      function evaluate() {
+        if (pool > 0) return;
+        if (!counts.every(c => c === counts[0])) { api.fb('no', 'Alle Steine sind verteilt, aber die Gruppen sind nicht gleich gross. Lege sie zurück und versuche es nochmals.'); return; }
+        const per = counts[0], before = allInit();
+        tested[g] = per; save();
+        api.fb(eq(guess, per) ? 'ok' : 'info', `${g} ${g === 1 ? 'Gruppe' : 'Gruppen'} mit je ${per} Steinen. Deine Vermutung war ${fmtNum(guess)}${eq(guess, per) ? ' – sie stimmt.' : '.'}${!before && allInit() && o.later ? ' Jetzt kannst du auch 12 und 24 Gruppen untersuchen.' : ''}`);
+        drawTable();
+        if (!before && allInit() && o.later) draw();
+        if (enough()) api.complete();
+      }
+      draw();
+      if (enough()) api.complete();
+      return {};
+    }
+  };
+}
+
+function table24() {
+  const t = distData('d24');
+  const rows = [1, 2, 3, 4, 6, 8, 12, 24].filter(x => t[x] != null).map(x => ({ a: x, b: t[x] }));
+  return vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: rows.length ? rows : [{ a: 1, b: 24 }] });
+}
+function qStep(title, q, options, extra) {
+  return { title, key: 'q-' + title + q.length, render(body, api) { const c = h('<div class="cols"><div class="l"></div><div class="r"></div></div>'); body.appendChild(c); $('.r', c).innerHTML = extra ? extra() : ''; mcQuestion($('.l', c), q, options, () => api.complete(), { onWrong: api.wrong }); return {}; } };
+}
+
+BUILD[1] = () => [
+  distributeStep({ key: 'd24', N: 24, init: [1, 2, 3, 4, 6, 8], later: [12, 24], title: 'Verteile 24 Spielsteine', task: 'Verteile die 24 Spielsteine gleichmässig. Wähle eine Anzahl Gruppen. Untersuche alle Gruppenzahlen.' }),
+  qStep('Forscherfrage 1', 'Was passiert, wenn du doppelt so viele Gruppen bildest?', [
+    { t: 'In jeder Gruppe sind doppelt so viele Steine.', fb: 'Schau in deiner Tabelle: 3 Gruppen haben je 8 Steine, 6 Gruppen haben je 4 Steine. Sind es mehr oder weniger?' },
+    { t: 'In jeder Gruppe sind halb so viele Steine.', ok: true, fb: 'Genau. Doppelt so viele Gruppen – halb so viele Steine pro Gruppe.' },
+    { t: 'In jeder Gruppe sind gleich viele Steine.', fb: 'Vergleiche zum Beispiel 2 Gruppen und 4 Gruppen in deiner Tabelle.' }], table24),
+  qStep('Forscherfrage 2', 'Was passiert, wenn du halb so viele Gruppen bildest?', [
+    { t: 'In jeder Gruppe sind doppelt so viele Steine.', ok: true, fb: 'Genau. Halb so viele Gruppen – doppelt so viele Steine pro Gruppe.' },
+    { t: 'In jeder Gruppe sind halb so viele Steine.', fb: 'Vergleiche 8 Gruppen und 4 Gruppen in deiner Tabelle.' },
+    { t: 'Es bleiben Steine übrig.', fb: 'Alle 24 Steine werden verteilt. Schau, wie viele in jeder Gruppe sind.' }], table24),
+  qStep('Forscherfrage 3', 'Was verändert sich beim Verteilen?', [
+    { t: 'Die Anzahl Gruppen und die Anzahl Steine pro Gruppe.', ok: true, fb: 'Genau. Beide Werte verändern sich – aber nicht beliebig.' },
+    { t: 'Die Gesamtzahl der Steine.', fb: 'Hast du Steine dazugelegt oder weggenommen? Es waren immer 24.' },
+    { t: 'Nichts.', fb: 'Schau in deine Tabelle: Stehen überall dieselben Zahlen?' }], table24),
+  qStep('Forscherfrage 4', 'Was bleibt immer gleich?', [
+    { t: 'Die Anzahl Steine pro Gruppe.', fb: 'Die verändert sich: einmal 12, einmal 6, einmal 3 …' },
+    { t: 'Die Gesamtzahl: Es sind immer 24 Steine.', ok: true, fb: 'Genau. Egal wie du verteilst: Insgesamt sind es immer 24 Steine.' },
+    { t: 'Die Anzahl Gruppen.', fb: 'Die Anzahl Gruppen hast du ja selbst verändert.' }], table24),
+  { title: 'Das hast du entdeckt', info: true, key: 'm1', render(body) { body.innerHTML = merkHTML(['Je mehr Gruppen, desto weniger Steine in jeder Gruppe.', 'Doppelt so viele Gruppen – halb so viele Steine pro Gruppe.', 'Die Gesamtzahl der Steine bleibt immer gleich.'], 'Erkenntnis'); } },
+  distributeStep({ key: 'd12', N: 12, init: [1, 2, 3, 4, 6, 12], need: 3, title: 'Weiteres Experiment: 12 Steine', task: 'Verteile jetzt 12 Steine. Untersuche mindestens 3 Gruppenzahlen.' }),
+  distributeStep({ key: 'd18', N: 18, init: [1, 2, 3, 6, 9, 18], need: 3, title: 'Weiteres Experiment: 18 Steine', task: 'Verteile 18 Steine. Untersuche mindestens 3 Gruppenzahlen.' }),
+  distributeStep({ key: 'd30', N: 30, init: [1, 2, 3, 5, 6, 10, 15, 30], need: 3, title: 'Weiteres Experiment: 30 Steine', task: 'Verteile 30 Steine. Untersuche mindestens 3 Gruppenzahlen.' }),
+  qStep('Gilt das immer?', 'Gilt deine Entdeckung auch bei 12, 18 und 30 Steinen?', [
+    { t: 'Ja. Doppelt so viele Gruppen – halb so viele Steine. Die Gesamtzahl bleibt gleich.', ok: true, fb: 'Genau. Der Zusammenhang hängt nicht davon ab, wie viele Steine es insgesamt sind.' },
+    { t: 'Nein, das gilt nur bei 24 Steinen.', fb: 'Vergleiche bei 12 Steinen: 2 Gruppen mit je 6 und 4 Gruppen mit je 3.' }])
+];
+
+/* ============ Station 2: Zusammenhänge entdecken ============ */
+function transformStep(o) {
+  const g2 = o.op === 'mul' ? o.g1 * o.f : o.g1 / o.f, p2 = o.g1 * o.p1 / g2;
+  const L = (o.op === 'mul' ? '× ' : '÷ ') + o.f, R = (o.op === 'mul' ? '÷ ' : '× ') + o.f;
+  return {
+    title: o.title, task: o.task, key: o.key,
+    render(body, api) {
+      let did = api.done, right = api.done ? R : null;
+      const lay = h(`<div class="cols"><div class="act"></div><div class="tab"></div></div>`); body.appendChild(lay);
+      const act = $('.act', lay), tab = $('.tab', lay);
+      function draw() {
+        act.innerHTML = `<p class="lbl">Vorher: ${o.g1} Gruppen mit je ${o.p1} Steinen</p>${groupsHTML(o.g1, o.p1)}
+          ${did ? `<p class="lbl" style="margin-top:20px">Nachher: ${g2} Gruppen mit je ${p2} Steinen</p>${groupsHTML(g2, p2)}` : `<div style="margin-top:20px"><button class="btn pri" type="button">${o.action}</button></div>`}`;
+        const b = $('button', act); if (b) b.onclick = () => { did = true; draw(); };
+        tab.innerHTML = did ? vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: o.g1, b: o.p1 }, { a: g2, b: p2, hl: true }], arrows: [{ from: 0, to: 1, l: L, r: right || '?' }] }) + `<div class="ch" style="margin-top:18px"></div>` : `<p class="muted">Die Wertetabelle erscheint, sobald du die Gruppen veränderst.</p>`;
+        if (did && !right) {
+          mcQuestion($('.ch', tab), 'Welche Rechnung gehört an den rechten Pfeil?', shuffle([
+            { t: R, ok: true, fb: `Genau. Links ${L}, rechts ${R}: entgegengesetzte Rechnungen. ${o.g1} × ${o.p1} = ${g2} × ${p2} = ${o.g1 * o.p1}.` },
+            { t: L, fb: `Rechne nach: ${o.p1} ${L} = ${o.op === 'mul' ? o.p1 * o.f : o.p1 / o.f}. In jeder Gruppe sind aber ${p2} Steine.` },
+            { t: o.wrong, fb: `Das stimmt zwar bei diesen Zahlen. Gesucht ist aber eine Mal- oder Geteilt-Rechnung, die zum linken Pfeil passt.` }]), () => { right = R; const msg = $('.ch .fb', tab).innerHTML; draw(); api.complete(msg); }, { onWrong: api.wrong });
+        }
+      }
+      draw();
+      return { hint: l => !did ? 'Tippe zuerst auf den Knopf und beobachte die Gruppen.' : l === 1 ? 'Wie viele Steine waren vorher in einer Gruppe? Wie viele sind es jetzt?' : l === 2 ? `${o.p1} → ${p2}. Wird es mehr oder weniger? Mit welcher Zahl wird gerechnet?` : { steps: [{ q: `${o.p1} ${o.op === 'mul' ? '÷' : '×'} ? = ${p2}`, ans: o.f }] } };
+    }
+  };
+}
+
+BUILD[2] = () => [
+  transformStep({ key: 't1', g1: 2, p1: 12, f: 2, op: 'mul', action: 'Verdopple die Anzahl Gruppen', wrong: '− 6', title: 'Verdoppeln', task: '24 Spielsteine liegen in 2 Gruppen. Verdopple die Anzahl Gruppen und beobachte.' }),
+  transformStep({ key: 't2', g1: 8, p1: 3, f: 2, op: 'div', action: 'Halbiere die Anzahl Gruppen', wrong: '+ 3', title: 'Halbieren', task: 'Jetzt liegen die 24 Steine in 8 Gruppen. Halbiere die Anzahl Gruppen.' }),
+  transformStep({ key: 't3', g1: 2, p1: 12, f: 3, op: 'mul', action: 'Verdreifache die Anzahl Gruppen', wrong: '− 8', title: 'Verdreifachen', task: '24 Steine in 2 Gruppen. Verdreifache die Anzahl Gruppen.' }),
+  transformStep({ key: 't4', g1: 6, p1: 4, f: 3, op: 'div', action: 'Teile die Anzahl Gruppen durch 3', wrong: '+ 8', title: 'Durch 3 teilen', task: '24 Steine in 6 Gruppen. Teile die Anzahl Gruppen durch 3.' }),
+  transformStep({ key: 't5', g1: 2, p1: 12, f: 4, op: 'mul', action: 'Vervierfache die Anzahl Gruppen', wrong: '− 9', title: 'Vervierfachen', task: '24 Steine in 2 Gruppen. Vervierfache die Anzahl Gruppen.' }),
+  {
+    title: 'Das Produkt', key: 'prod', task: 'Multipliziere in jeder Zeile die Anzahl Gruppen mit den Steinen pro Gruppe.',
+    render(body, api) {
+      const rows = [[2, 12], [4, 6], [8, 3]];
+      body.insertAdjacentHTML('beforeend', `<div class="cols"><div>${vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: rows.map(r => ({ a: r[0], b: r[1] })), arrows: [{ from: 0, to: 1, l: '× 2', r: '÷ 2' }, { from: 1, to: 2, l: '× 2', r: '÷ 2' }] })}</div><div>${rows.map((r, i) => `<p style="font-size:22px;font-weight:600;margin-bottom:14px">${r[0]} × ${r[1]} = <input class="in-num" data-i="${i}" inputmode="numeric" aria-label="${r[0]} mal ${r[1]}"></p>`).join('')}</div></div>`);
+      return {
+        check() {
+          let ok = true, empty = false;
+          $$('input', body).forEach(x => { if (x.disabled) return; if (!x.value.trim()) { empty = true; ok = false; return; } const r = rows[+x.dataset.i]; if (eq(parseNum(x.value), r[0] * r[1])) { x.classList.add('good'); x.disabled = true; } else { ok = false; x.classList.add('bad'); } });
+          if (ok) return { ok: true, msg: 'Jedes Mal 24.' };
+          return { ok: false, type: empty ? 'info' : 'no', msg: empty ? 'Rechne alle drei Zeilen.' : 'Rechne die markierte Zeile nochmals.' };
+        },
+        hint: l => l === 1 ? 'Rechne einfach die Malrechnungen aus.' : l === 2 ? 'Du kannst auch an die Spielsteine denken: 2 Gruppen mit je 12 Steinen – wie viele Steine sind das zusammen?' : null
+      };
+    }
+  },
+  qStep('Was fällt dir auf?', 'Die Werte verändern sich. Was bleibt gleich?', [
+    { t: 'Das Produkt: Es ist immer 24 – die Gesamtzahl der Steine.', ok: true, fb: 'Genau. 2 × 12 = 4 × 6 = 8 × 3 = 24.' },
+    { t: 'Die Summe der beiden Werte.', fb: 'Prüfe: 2 + 12 = 14, aber 4 + 6 = 10. Die Summe bleibt nicht gleich.' },
+    { t: 'Die Anzahl Steine pro Gruppe.', fb: 'Die verändert sich: 12, 6, 3.' }],
+    () => vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 2, b: 12 }, { a: 4, b: 6 }, { a: 8, b: 3 }] })),
+  { title: 'Merksatz', info: true, key: 'm2', render(body) { body.innerHTML = merkHTML(['Wird ein Wert mit einer Zahl multipliziert, wird der andere Wert durch dieselbe Zahl dividiert.', 'Bei umgekehrt proportionalen Zusammenhängen bleibt das Produkt der beiden Werte immer gleich.']) + `<p style="margin-top:20px">Solche Zusammenhänge heissen <b>umgekehrt proportional</b>.</p>` + vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 2, b: 12 }, { a: 6, b: 4 }], arrows: [{ from: 0, to: 1, l: '× 3', r: '÷ 3' }] }); } }
+];
+/* ============ Station 3: Mit Wertetabellen arbeiten ============ */
+const KARTEN = { headA: 'Anzahl Kinder', headB: 'Karten pro Kind', nameX: 'die Anzahl Kinder', nameY: 'die Anzahl Karten pro Kind' };
+function ownPairsStep(o) {
+  return {
+    title: o.title, task: o.text, key: o.key,
+    render(body, api) {
+      body.insertAdjacentHTML('beforeend', `<div class="cols"><div>${vtHTML({ headA: o.headA, headB: o.headB, rows: o.given.map(g => ({ a: g[0], b: g[1] })).concat([{ aIn: true, bIn: true, key: 'x' }, { aIn: true, bIn: true, key: 'y' }]) })}</div><div><p class="muted">Insgesamt immer ${o.P} ${o.thing}. Erfinde zwei neue Zeilen, die passen. Nur ganze Zahlen.</p></div></div>`);
+      const get = k => [parseNum($(`[data-k="${k}-a"]`, body).value), parseNum($(`[data-k="${k}-b"]`, body).value)];
+      return {
+        check() {
+          const x = get('x'), y = get('y');
+          if (x.concat(y).some(v => v == null)) return { ok: false, type: 'info', msg: 'Fülle beide neuen Zeilen ganz aus.' };
+          for (const [a, b] of [x, y]) {
+            if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1) return { ok: false, msg: `${fmtNum(a)} und ${fmtNum(b)}: ${o.thing} lassen sich nicht zerschneiden. Verwende ganze Zahlen ab 1.` };
+            if (a * b !== o.P) return { ok: false, msg: `Prüfe: ${a} × ${b} = ${a * b}. Es müssen ${o.P} ${o.thing} sein.` };
+            if (o.given.some(g => g[0] === a)) return { ok: false, msg: `Die Zeile mit ${a} steht schon in der Tabelle. Erfinde eine neue.` };
+          }
+          if (x[0] === y[0]) return { ok: false, msg: 'Deine beiden Zeilen sind gleich. Erfinde zwei verschiedene.' };
+          return { ok: true, msg: `${x[0]} × ${x[1]} = ${o.P} und ${y[0]} × ${y[1]} = ${o.P}. Beide passen.` };
+        },
+        hint: l => l === 1 ? `Welche zwei Zahlen ergeben zusammen multipliziert ${o.P}?` : l === 2 ? `Suche Teiler von ${o.P}: Geht ${o.P} ÷ 2? ÷ 3? ÷ 12?` : { html: 'Ein Beispiel zum Ausprobieren:', steps: [{ q: `${o.P} ÷ 2 = `, ans: o.P / 2 }, { q: `${o.P} ÷ 3 = `, ans: o.P / 3 }] }
+      };
+    }
+  };
+}
+
+BUILD[3] = () => [
+  invStep(Object.assign({ key: 'a1', title: 'Karten verteilen', text: '36 Spielkarten werden gleichmässig verteilt. Bei 2 Kindern erhält jedes Kind 18 Karten. Wie viele Karten erhält jedes Kind bei 4 Kindern?', x1: 2, y1: 18, x2: 4, choose: true, constTxt: 'Es sind immer 36 Karten.' }, KARTEN)),
+  tableStep({ key: 'a2', title: 'Wertetabelle ergänzen', text: '24 Spielsteine werden gleichmässig auf Gruppen verteilt. Ergänze die Tabelle.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', nameX: 'die Anzahl Gruppen', nameY: 'die Anzahl Steine pro Gruppe', constTxt: 'Es sind immer 24 Steine.', P: 24, rows: [{ a: 1, b: 24 }, { a: 2, b: 12, bIn: true }, { a: 3, b: 8, bIn: true }, { a: 4, b: 6, bIn: true }, { a: 6, b: 4, bIn: true }, { a: 8, b: 3, bIn: true }] }),
+  arrowsStep({ key: 'a3', title: 'Rechenpfeile beschriften', text: '60 Bonbons werden gleichmässig verteilt. Beschrifte beide Pfeile.', headA: 'Anzahl Kinder', headB: 'Bonbons pro Kind', rows: [{ a: 3, b: 20 }, { a: 6, b: 10 }] }),
+  invStep({ key: 'a4', title: 'Weniger Kinder', text: '30 Murmeln werden gleichmässig verteilt. Bei 6 Kindern erhält jedes Kind 5 Murmeln. Wie viele Murmeln erhält jedes Kind bei 2 Kindern?', headA: 'Anzahl Kinder', headB: 'Murmeln pro Kind', nameX: 'die Anzahl Kinder', nameY: 'die Anzahl Murmeln pro Kind', constTxt: 'Es sind immer 30 Murmeln.', x1: 6, y1: 5, x2: 2, choose: true }),
+  errorStep({ key: 'a5', title: 'Fehler finden', text: '48 Karten werden gleichmässig verteilt. In der Tabelle ist ein Wert falsch. Finde und verbessere ihn.', headA: 'Anzahl Kinder', headB: 'Karten pro Kind', P: 48, wrong: 2, rows: [{ a: 2, b: 24 }, { a: 3, b: 16 }, { a: 4, b: 14 }, { a: 6, b: 8 }, { a: 8, b: 6 }] }),
+  productStep({ key: 'a6', title: 'Konstantes Produkt', text: 'Steine werden gleichmässig verteilt. Bestimme das Produkt.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 5, b: 12 }, { a: 10, b: 6 }, { a: 15, b: 4 }, { a: 20, b: 3 }], ask: 'Das Produkt verrät dir, wie viele Steine es insgesamt sind.', okMsg: 'Es sind also insgesamt 60 Steine.' }),
+  invStep({ key: 'a7', title: 'Über das Produkt rechnen', text: '24 Steine werden verteilt. Bei 3 Gruppen hat jede Gruppe 8 Steine. Wie viele Steine hat jede Gruppe bei 4 Gruppen?', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', nameX: 'die Anzahl Gruppen', nameY: 'die Anzahl Steine pro Gruppe', constTxt: 'Es sind immer 24 Steine.', x1: 3, y1: 8, x2: 4, extraHTML: `<p class="muted">Von 3 auf 4 kommst du nicht mit einer einfachen Mal- oder Geteilt-Rechnung. Was bleibt gleich?</p>` }),
+  tableStep({ key: 'a8', title: 'Lücken auf beiden Seiten', text: '72 Karten werden gleichmässig verteilt. Hier fehlen Werte links und rechts.', headA: 'Anzahl Kinder', headB: 'Karten pro Kind', nameX: 'die Anzahl Kinder', nameY: 'die Anzahl Karten pro Kind', constTxt: 'Es sind immer 72 Karten.', P: 72, rows: [{ a: 2, b: 36 }, { a: 4, b: 18, bIn: true }, { a: 9, b: 8, aIn: true }, { a: 12, b: 6, bIn: true }, { a: 24, b: 3, aIn: true }] }),
+  ownPairsStep({ key: 'a9', title: 'Eigene Wertepaare', text: '36 Spielsteine werden gleichmässig verteilt. Ergänze zwei eigene Zeilen.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', P: 36, thing: 'Steine', given: [[4, 9], [6, 6]] })
+];
+
+/* ============ Station 4: Im Alltag ============ */
+function exData(key) { const S = st(4); S.data = S.data || {}; S.data[key] = S.data[key] || {}; return S.data[key]; }
+function explorerStep(o) {
+  return {
+    title: o.title, task: o.task, key: o.key,
+    render(body, api) {
+      const tested = exData(o.key); let cur = null, prev = null;
+      if (o.note) body.insertAdjacentHTML('beforeend', `<p class="box small" style="margin-bottom:20px"><b>Wir nehmen an:</b> ${o.note}</p>`);
+      const lay = h(`<div class="cols"><div class="act"></div><div class="tab"></div></div>`); body.appendChild(lay);
+      const act = $('.act', lay), tab = $('.tab', lay);
+      function draw() {
+        act.innerHTML = `<p class="lbl">${o.chooseLbl}</p><div class="choices">${o.values.map(v => `<button class="btn sm ${v === cur ? 'sel' : ''} ${tested[v] ? 'tested' : ''}" type="button" data-v="${v}">${fmtNum(v)}${o.btnUnit ? ' ' + o.btnUnit : ''}</button>`).join('')}</div><div style="margin-top:22px">${o.visual(cur, prev)}</div>`;
+        $$('[data-v]', act).forEach(b => b.onclick = () => { prev = cur; cur = +b.dataset.v; tested[cur] = 1; save(); draw(); if (Object.keys(tested).length >= (o.need || 4)) api.complete(); });
+        tab.innerHTML = vtHTML({ headA: o.headA, headB: o.headB, rows: o.values.map(v => tested[v] ? { a: v, b: o.f(v), hl: v === cur, aText: o.fa ? o.fa(v) : null, bText: o.fb ? o.fb(o.f(v)) : null } : { a: v, aText: o.fa ? o.fa(v) : null, bText: '', hl: false }), unitA: o.unitA, unitB: o.unitB }) + (o.constLine ? `<p class="small muted center" style="margin-top:8px">${o.constLine}</p>` : '');
+      }
+      draw();
+      if (Object.keys(tested).length >= (o.need || 4)) api.complete();
+      return {};
+    }
+  };
+}
+function triQ(title, qs, extra) {
+  return {
+    title, key: 'tq-' + title, task: 'Beantworte die Fragen nacheinander.',
+    render(body, api) {
+      const c = h('<div class="cols"><div class="l"></div><div class="r"></div></div>'); body.appendChild(c);
+      if (extra) $('.r', c).innerHTML = extra();
+      askSeq($('.l', c), qs.map(q => ({ q: q[0], mc: q[1] })), () => api.complete(), api);
+      return {};
+    }
+  };
+}
+/* Visualisierungen */
+function cardsVis(p) {
+  if (!p) return '<p class="muted">Wähle eine Anzahl Personen.</p>';
+  const per = 48 / p, cols = per > 12 ? 6 : 4, rows = Math.ceil(per / cols);
+  const card = `<svg width="${cols * 12 + 2}" height="${rows * 16 + 2}" aria-hidden="true">${Array.from({ length: per }, (_, i) => `<rect x="${(i % cols) * 12 + 1}" y="${Math.floor(i / cols) * 16 + 1}" width="9" height="13" rx="1.5" fill="#fff" stroke="#2C6B6F" stroke-width="1.5"/>`).join('')}</svg>`;
+  return `<p class="lbl">${p} Personen mit je ${per} Karten</p><div class="groups">${Array.from({ length: p }, (_, i) => `<div class="gbox">${card}<span class="gl">Person ${i + 1}</span></div>`).join('')}</div>`;
+}
+const minTxt = m => { const hh = m / 60; return `${fmtNum(m)} min` + (eq(hh, Math.round(hh * 2) / 2) && m >= 60 ? ` = ${fmtNum(hh)} h` : ''); };
+function veloVis(v, prev) {
+  const bar = (sp, lab) => { const m = 720 / sp; return `<div style="margin:10px 0"><div class="small" style="font-weight:600">${lab}: ${sp} km/h → ${minTxt(m)}</div><svg width="100%" height="18" viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="3" width="240" height="12" fill="#F1F2F3"/><rect x="0" y="3" width="${m / 120 * 240}" height="12" fill="${lab === 'Jetzt' ? '#2C6B6F' : '#3B5F8C'}"/></svg></div>`; };
+  return `<svg viewBox="0 0 320 60" width="100%" style="max-width:420px" aria-label="Strecke von 12 km"><line x1="20" y1="30" x2="300" y2="30" stroke="#2A2E33" stroke-width="3"/><circle cx="20" cy="30" r="7" fill="#2A2E33"/><circle cx="300" cy="30" r="7" fill="#2A2E33"/><text x="20" y="54" text-anchor="middle" font-size="14" fill="#5F666D">Start</text><text x="300" y="54" text-anchor="middle" font-size="14" fill="#5F666D">Ziel</text><text x="160" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#2A2E33">12 km</text></svg>
+    <p class="lbl" style="margin-top:10px">Fahrzeit (der ganze Balken = 120 min)</p>${v ? bar(v, 'Jetzt') : '<p class="muted">Wähle eine Geschwindigkeit.</p>'}${prev && prev !== v ? bar(prev, 'Vorher') : ''}`;
+}
+function juiceVis(n) {
+  if (!n) return '<p class="muted">Wähle eine Anzahl Gefässe.</p>';
+  const amt = 6 / n, H = 90, fill = amt / 3 * H, w = n > 6 ? 30 : 42;
+  const glass = `<svg width="${w + 4}" height="${H + 6}" aria-hidden="true"><rect x="2" y="${H + 2 - fill}" width="${w}" height="${fill}" fill="#3B5F8C" opacity=".75"/><path d="M2 2 V${H + 2} H${w + 2} V2" fill="none" stroke="#2A2E33" stroke-width="2"/></svg>`;
+  return `<p class="lbl">${n} Gefässe mit je ${fmtNum(amt)} l (ein volles Gefäss fasst 3 l)</p><div class="groups">${Array.from({ length: n }, () => `<div class="gbox">${glass}<span class="gl">${fmtNum(amt)} l</span></div>`).join('')}</div>`;
+}
+function workVis(p) {
+  if (!p) return '<p class="muted">Wähle eine Anzahl Personen.</p>';
+  const per = 12 / p, t = 120 / p;
+  return `<p class="lbl">12 gleiche Aufgaben, je 10 min. ${p} ${p === 1 ? 'Person' : 'Personen'} mit je ${per} ${per === 1 ? 'Aufgabe' : 'Aufgaben'}</p>${Array.from({ length: p }, (_, i) => `<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span class="small" style="width:76px">Person ${i + 1}</span><svg width="${12 * 18}" height="16" aria-hidden="true">${Array.from({ length: per }, (_, j) => `<rect x="${j * 18 + 1}" y="1" width="14" height="14" rx="2" fill="#2C6B6F"/>`).join('')}</svg></div>`).join('')}<p style="margin-top:8px;font-weight:600">Alle sind nach ${t} min fertig.</p>`;
+}
+
+BUILD[4] = () => [
+  explorerStep({ key: 'eA', title: 'Experiment A: Spielkarten', task: '48 Spielkarten werden gleichmässig verteilt. Verändere die Anzahl Personen. Untersuche mindestens 4 Möglichkeiten.', chooseLbl: 'Anzahl Personen', values: [2, 3, 4, 6, 8, 12], f: v => 48 / v, headA: 'Anzahl Personen', headB: 'Karten pro Person', visual: cardsVis, constLine: 'Insgesamt immer 48 Karten' }),
+  triQ('Experiment A: Was hast du beobachtet?', [
+    ['Welche Grösse hast du verändert?', [{ t: 'Die Anzahl Personen', ok: true, fb: 'Genau.' }, { t: 'Die Anzahl Karten pro Person', fb: 'Die hat sich verändert – aber gewählt hast du etwas anderes.' }, { t: 'Die Gesamtzahl der Karten', fb: 'Es waren immer 48 Karten.' }]],
+    ['Wie verändert sich die andere Grösse?', [{ t: 'Doppelt so viele Personen – doppelt so viele Karten pro Person.', fb: 'Vergleiche 3 und 6 Personen in deiner Tabelle.' }, { t: 'Doppelt so viele Personen – halb so viele Karten pro Person.', ok: true, fb: 'Genau: 3 Personen je 16 Karten, 6 Personen je 8 Karten.' }]],
+    ['Was bleibt gleich?', [{ t: 'Die Gesamtzahl: 48 Karten.', ok: true, fb: 'Genau. Anzahl Personen × Karten pro Person = 48.' }, { t: 'Die Karten pro Person.', fb: 'Die verändern sich je nach Anzahl Personen.' }]]]),
+  explorerStep({ key: 'eB', title: 'Experiment B: Mit dem Velo', task: 'Eine Strecke ist 12 km lang. Verändere die Geschwindigkeit und vergleiche die Fahrzeit.', note: 'Die Geschwindigkeit bleibt auf der ganzen Strecke gleich. Es gibt keine Pausen.', chooseLbl: 'Geschwindigkeit', btnUnit: 'km/h', values: [6, 12, 18, 24, 36], f: v => 720 / v, headA: 'Geschwindigkeit', headB: 'Fahrzeit', unitA: 'km/h', unitB: 'min', visual: veloVis, constLine: 'Die Strecke bleibt immer 12 km' }),
+  triQ('Experiment B: Was hast du beobachtet?', [
+    ['Welche Grösse hast du verändert?', [{ t: 'Die Geschwindigkeit', ok: true, fb: 'Genau.' }, { t: 'Die Fahrzeit', fb: 'Die Fahrzeit hat sich daraus ergeben. Gewählt hast du etwas anderes.' }, { t: 'Die Strecke', fb: 'Die Strecke war immer 12 km lang.' }]],
+    ['Wie verändert sich die Fahrzeit?', [{ t: 'Doppelte Geschwindigkeit – halbe Fahrzeit.', ok: true, fb: 'Genau: 6 km/h braucht 120 min, 12 km/h braucht 60 min.' }, { t: 'Doppelte Geschwindigkeit – doppelte Fahrzeit.', fb: 'Wer schneller fährt, ist früher am Ziel. Vergleiche 12 km/h und 24 km/h.' }, { t: 'Die Fahrzeit wird 6 Minuten kürzer.', fb: 'Vergleiche: 6 → 12 km/h spart 60 min, 12 → 18 km/h spart 20 min. Das ist nicht immer gleich viel.' }]],
+    ['Was bleibt gleich?', [{ t: 'Die Strecke: 12 km.', ok: true, fb: 'Genau. Auch hier gilt: 6 km/h × 2 h = 12 km, 12 km/h × 1 h = 12 km.' }, { t: 'Die Fahrzeit.', fb: 'Die Fahrzeit verändert sich mit der Geschwindigkeit.' }]]]),
+  explorerStep({ key: 'eC', title: 'Experiment C: Apfelsaft abfüllen', task: '6 Liter Apfelsaft werden gleichmässig in Gefässe gefüllt. Verändere die Anzahl Gefässe.', chooseLbl: 'Anzahl Gefässe', values: [2, 3, 4, 6, 12], f: v => 6 / v, headA: 'Anzahl Gefässe', headB: 'Menge pro Gefäss', unitB: 'l', visual: juiceVis, constLine: 'Insgesamt immer 6 l Apfelsaft' }),
+  triQ('Experiment C: Was hast du beobachtet?', [
+    ['Welche Grösse hast du verändert?', [{ t: 'Die Anzahl Gefässe', ok: true, fb: 'Genau.' }, { t: 'Die Menge Apfelsaft insgesamt', fb: 'Es waren immer 6 Liter.' }]],
+    ['Wie verändert sich die Menge pro Gefäss?', [{ t: 'Doppelt so viele Gefässe – halb so viel pro Gefäss.', ok: true, fb: 'Genau: 2 Gefässe je 3 l, 4 Gefässe je 1,5 l.' }, { t: 'Doppelt so viele Gefässe – doppelt so viel pro Gefäss.', fb: 'Der Saft reicht nicht für mehr. Vergleiche 3 und 6 Gefässe.' }]],
+    ['Was bleibt gleich?', [{ t: 'Die Menge pro Gefäss.', fb: 'Die verändert sich.' }, { t: 'Die Gesamtmenge: 6 Liter.', ok: true, fb: 'Genau. 4 × 1,5 l = 6 l und 12 × 0,5 l = 6 l.' }]]]),
+  explorerStep({ key: 'eD', title: 'Experiment D: Gemeinsam arbeiten', task: 'Eine Person braucht für eine Arbeit 120 Minuten. Verändere die Anzahl Personen.', note: 'Alle arbeiten gleich schnell, alle können gleichzeitig arbeiten, und die Arbeit lässt sich gleichmässig aufteilen. In Wirklichkeit ist das nicht immer so.', chooseLbl: 'Anzahl Personen', values: [1, 2, 3, 4, 6], f: v => 120 / v, headA: 'Anzahl Personen', headB: 'Benötigte Zeit', unitB: 'min', visual: workVis, constLine: 'Die ganze Arbeit bleibt gleich: 120 Minuten für eine Person' }),
+  triQ('Experiment D: Was hast du beobachtet?', [
+    ['Welche Grösse hast du verändert?', [{ t: 'Die Anzahl Personen', ok: true, fb: 'Genau.' }, { t: 'Die benötigte Zeit', fb: 'Die hat sich daraus ergeben.' }]],
+    ['Wie verändert sich die benötigte Zeit?', [{ t: 'Doppelt so viele Personen – halbe Zeit.', ok: true, fb: 'Genau: 2 Personen 60 min, 4 Personen 30 min.' }, { t: 'Doppelt so viele Personen – doppelte Zeit.', fb: 'Wenn mehr Personen mithelfen, sind alle früher fertig.' }]],
+    ['Was bleibt gleich?', [{ t: 'Die Arbeit insgesamt: 12 Aufgaben oder 120 Arbeitsminuten.', ok: true, fb: 'Genau. 3 Personen × 40 min = 120 min Arbeit.' }, { t: 'Die Zeit pro Person.', fb: 'Die verändert sich mit der Anzahl Personen.' }]]]),
+  { title: 'Was alle Experimente gemeinsam haben', info: true, key: 'm4', render(body) { body.innerHTML = merkHTML(['Wird eine Grösse mit einer Zahl multipliziert, wird die andere durch dieselbe Zahl dividiert.', 'Eine Gesamtgrösse bleibt immer gleich: die Karten, die Strecke, der Saft, die Arbeit.']) + '<p style="margin-top:20px" class="muted">Achte im Alltag auf die Bedingungen: Beim Velo gilt der Zusammenhang nur ohne Pausen und mit gleicher Geschwindigkeit, beim gemeinsamen Arbeiten nur, wenn alle gleich schnell arbeiten.</p>'; } }
+];
+/* ============ Station 5: Proportional oder umgekehrt proportional? ============ */
+const money = x => 'Fr. ' + x.toFixed(2);
+const tabA = (arrows = true) => vtHTML({ headA: 'Anzahl Portionen', headB: 'Preis', fmtB: money, rows: [{ a: 2, b: 8 }, { a: 4, b: 16 }], arrows: arrows ? [{ from: 0, to: 1, l: '× 2', r: '× 2' }] : [] });
+const tabB = (arrows = true) => vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 2, b: 12 }, { a: 4, b: 6 }], arrows: arrows ? [{ from: 0, to: 1, l: '× 2', r: '÷ 2' }] : [] });
+
+/* Teilfragen nacheinander: immer nur eine offene Frage, erledigte werden zu einer kurzen Zeile */
+function askSeq(container, parts, onDone, api) {
+  let i = 0, cur = null;
+  const collapse = (w, q, a) => { w.innerHTML = `<p class="small muted" style="margin:0">✓ ${q} <b style="color:var(--ink)">${a}</b></p>`; w.style.marginBottom = '10px'; };
+  const after = () => {
+    if (i >= parts.length) { onDone(); return; }
+    const b = h('<button class="btn sm" type="button" style="margin-top:12px">Nächste Frage</button>');
+    cur.appendChild(b); b.focus();
+    b.onclick = () => { collapse(cur, cur.dataset.q, cur.dataset.a); show(); };
+  };
+  const show = () => {
+    const p = parts[i++], w = h('<div style="margin-bottom:24px"></div>'); container.appendChild(w); cur = w; w.dataset.q = p.q;
+    if (p.mc) mcQuestion(w, p.q, p.mc, () => { w.dataset.a = $('button.ok', w).textContent; after(); }, { onWrong: api.wrong });
+    else {
+      w.innerHTML = `<p style="font-weight:600;font-size:20px">${p.q}</p><div class="choices" style="align-items:center"><span style="font-size:21px;font-weight:600">${p.pre || ''}</span><input class="in-num" inputmode="decimal" aria-label="Antwort">${p.unit ? `<span class="unit">${p.unit}</span>` : ''}<button class="btn sm" type="button">Prüfen</button></div><div class="fb" hidden></div>`;
+      const inp = $('input', w), f = $('.fb', w), b = $('button', w);
+      const go = () => { const v = parseNum(inp.value); if (v == null) return fbSet(f, 'info', 'Schreibe eine Zahl.'); if (eq(v, p.ans)) { inp.classList.add('good'); inp.disabled = true; b.remove(); fbSet(f, 'ok', p.ok || 'Richtig.'); w.dataset.a = (p.pre || '') + fmtNum(p.ans); after(); } else { inp.classList.add('bad'); api.wrong(); fbSet(f, 'no', p.no ? p.no(v) : 'Rechne nochmals.'); } };
+      b.onclick = go; inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); go(); } }); inp.addEventListener('input', () => inp.classList.remove('bad'));
+      inp.focus({ preventScroll: true });
+    }
+  };
+  show();
+}
+function seqStep(o) {
+  return {
+    title: o.title, task: o.task, key: o.key,
+    render(body, api) {
+      if (o.top) body.insertAdjacentHTML('beforeend', `<div style="margin-bottom:20px">${o.top}</div>`);
+      const box = h('<div></div>'); body.appendChild(box);
+      askSeq(box, o.parts, () => { if (o.end) body.insertAdjacentHTML('beforeend', `<div style="margin-top:20px">${o.end}</div>`); api.complete(); }, api);
+      return o.hints ? { hint: l => o.hints[l - 1] || null } : {};
+    }
+  };
+}
+
+BUILD[5] = () => [
+  seqStep({ key: 'sa', title: 'Situation A: Pommes', task: 'Eine Portion Pommes kostet Fr. 4.00. Je mehr Portionen gekauft werden, desto höher ist der Preis.', top: tabA(), parts: [{ q: 'Doppelt so viele Portionen. Was passiert mit dem Preis?', mc: [{ t: 'Der Preis verdoppelt sich.', ok: true, fb: 'Genau: links × 2, rechts × 2.' }, { t: 'Der Preis halbiert sich.', fb: 'Mehr Portionen kosten mehr. Schau in die Tabelle: Fr. 8.00 → Fr. 16.00.' }] }] }),
+  seqStep({ key: 'sb', title: 'Situation B: Spielsteine', task: '24 Spielsteine werden gleichmässig verteilt.', top: tabB(), parts: [{ q: 'Doppelt so viele Gruppen. Was passiert mit den Steinen pro Gruppe?', mc: [{ t: 'Es werden doppelt so viele.', fb: 'Schau in die Tabelle: 12 → 6.' }, { t: 'Es werden halb so viele.', ok: true, fb: 'Genau: links × 2, rechts ÷ 2.' }] }] }),
+  seqStep({ key: 'sc', title: 'Vergleich', task: 'Vergleiche die beiden Wertetabellen.', top: `<div class="cols"><div><p class="lbl">A: Pommes</p>${tabA()}</div><div><p class="lbl">B: Spielsteine</p>${tabB()}</div></div>`,
+    parts: [{ q: 'Was ist der Unterschied?', mc: [{ t: 'Bei A steht rechts dieselbe Rechnung wie links. Bei B steht rechts die entgegengesetzte Rechnung.', ok: true, fb: 'Genau.' }, { t: 'Bei A und B steht rechts dieselbe Rechnung.', fb: 'Schau auf die rechten Pfeile: × 2 und ÷ 2.' }, { t: 'Es gibt keinen Unterschied.', fb: 'Schau auf die rechten Pfeile.' }] }],
+    end: merkHTML(['Proportional: doppelt so viel – doppelt so viel.', 'Umgekehrt proportional: doppelt so viel – halb so viel.'], 'Erkenntnis') }),
+  seqStep({ key: 'sd', title: 'Was bleibt gleich?', task: 'Rechne für beide Situationen.', top: `<div class="cols"><div><p class="lbl">A: Pommes</p>${tabA(false)}</div><div><p class="lbl">B: Spielsteine</p>${tabB(false)}</div></div>`,
+    parts: [
+      { q: 'A: Preis geteilt durch Anzahl', pre: '8 ÷ 2 = ', ans: 4 }, { q: 'A: noch einmal', pre: '16 ÷ 4 = ', ans: 4, ok: 'Bei A bleibt der Quotient gleich: Fr. 4.00 pro Portion.' },
+      { q: 'B: Anzahl mal Steine pro Gruppe', pre: '2 × 12 = ', ans: 24 }, { q: 'B: noch einmal', pre: '4 × 6 = ', ans: 24, ok: 'Bei B bleibt das Produkt gleich: 24 Steine.' }],
+    end: merkHTML(['Proportional: Der Quotient bleibt gleich.', 'Umgekehrt proportional: Das Produkt bleibt gleich.'], 'Erkenntnis') }),
+  seqStep({ key: 'se', title: 'Darf man addieren?', task: 'Bei Preisen darf man zwei Zeilen addieren. Klappt das auch hier?', top: vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 2, b: 12 }, { a: 4, b: 6 }, { a: 6, b: 18, aText: '2 + 4 = 6', bText: '12 + 6 = 18', sum: true, hl: true }] }) + '<p style="margin-top:14px">Lara addiert beide Zeilen. Sie erhält: 6 Gruppen mit je 18 Steinen.</p>',
+    parts: [
+      { q: 'Wie viele Steine wären das insgesamt?', pre: '6 × 18 = ', ans: 108, no: v => 'Rechne 6 × 18.' },
+      { q: 'Kann das stimmen?', mc: [{ t: 'Ja, das stimmt.', fb: 'Wir haben nur 24 Steine. Woher kämen die anderen?' }, { t: 'Nein. Es sind nur 24 Steine – nicht 108.', ok: true, fb: 'Genau. Die Additionsregel funktioniert hier nicht.' }] },
+      { q: 'Wie viele Steine hat jede der 6 Gruppen wirklich?', pre: '24 ÷ 6 = ', ans: 4, ok: 'Richtig: 6 Gruppen mit je 4 Steinen. 6 × 4 = 24.' }] }),
+  seqStep({ key: 'sf', title: 'Darf man subtrahieren?', task: 'Auch Subtrahieren funktioniert hier nicht. Prüfe selbst.', top: vtHTML({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 6, b: 4 }, { a: 2, b: 12 }, { a: 4, b: -8, aText: '6 − 2 = 4', bText: '4 − 12 = −8', sum: true, hl: true }] }) + '<p style="margin-top:14px">Tim subtrahiert die beiden Zeilen. Er erhält: 4 Gruppen mit je −8 Steinen.</p>',
+    parts: [
+      { q: 'Kann das stimmen?', mc: [{ t: 'Nein. Eine Gruppe kann nicht −8 Steine haben.', ok: true, fb: 'Genau. Die Subtraktionsregel funktioniert hier nicht.' }, { t: 'Ja, das stimmt.', fb: 'Kann eine Gruppe weniger als 0 Steine haben?' }] },
+      { q: 'Wie viele Steine hat jede der 4 Gruppen wirklich?', pre: '24 ÷ 4 = ', ans: 6, ok: 'Richtig: 4 Gruppen mit je 6 Steinen.' }],
+    end: merkHTML(['Bei umgekehrt proportionalen Zusammenhängen darf man Zeilen nicht addieren oder subtrahieren.', 'Prüfe immer: Bleibt das Produkt gleich?'], 'Erkenntnis') }),
+  judgeStep({ key: 'j1', s: 'Je mehr gleich teure Bücher ich kaufe, desto mehr bezahle ich.', a: 'p', why: 'Proportional: Doppelt so viele Bücher kosten doppelt so viel. Der Preis pro Buch bleibt gleich.' }),
+  judgeStep({ key: 'j2', s: 'Je mehr Kinder sich eine feste Menge Süssigkeiten teilen, desto weniger erhält jedes Kind.', a: 'u', why: 'Umgekehrt proportional: Doppelt so viele Kinder – halb so viel für jedes Kind. Die Gesamtmenge bleibt gleich.' }),
+  judgeStep({ key: 'j3', s: 'Je schneller ich eine feste Strecke zurücklege, desto weniger Zeit benötige ich.', a: 'u', why: 'Umgekehrt proportional: Doppelte Geschwindigkeit – halbe Zeit. Die Strecke bleibt gleich (bei gleichmässigem Tempo ohne Pausen).' }),
+  judgeStep({ key: 'j4', s: 'Je älter ein Kind wird, desto grösser wird es.', a: 'k', why: 'Keines von beidem: Ein doppelt so altes Kind ist nicht doppelt so gross. Und irgendwann wächst man gar nicht mehr.', no: { p: 'Ist ein 10-jähriges Kind doppelt so gross wie ein 5-jähriges?' } }),
+  judgeStep({ key: 'j5', s: 'Je mehr Wasser ich aus einer Flasche trinke, desto weniger Wasser bleibt übrig.', a: 'k', why: 'Keines von beidem. «Je mehr – desto weniger» reicht nicht! Hier bleibt die Summe gleich: getrunken + übrig = 1 Flasche. Bei umgekehrter Proportionalität bleibt das Produkt gleich.', no: { u: 'Achtung: «Je mehr – desto weniger» allein genügt nicht. Prüfe: Trinke ich doppelt so viel – bleibt dann halb so viel übrig?' } }),
+  judgeStep({ key: 'j6', s: 'Je mehr Personen sich eine Pizza teilen, desto kleiner ist jedes Stück.', a: 'u', why: 'Umgekehrt proportional (bei gleich grossen Stücken): Doppelt so viele Personen – halb so grosse Stücke.' }),
+  judgeStep({ key: 'j7', s: 'Je mehr Liter Benzin ich tanke, desto mehr bezahle ich (gleicher Preis pro Liter).', a: 'p', why: 'Proportional: Doppelt so viele Liter – doppelt so viel Geld.' }),
+  judgeStep({ key: 'j8', s: 'Je länger ich übe, desto weniger Fehler mache ich.', a: 'k', why: 'Keines von beidem: Wer doppelt so lange übt, macht nicht genau halb so viele Fehler.', no: { u: '«Je mehr – desto weniger» allein genügt nicht. Halbieren sich die Fehler genau, wenn du doppelt so lange übst?' } }),
+  { title: 'Merksatz', info: true, key: 'm5', render(body) { body.innerHTML = merkHTML(['Proportional: Beide Werte werden mit derselben Zahl multipliziert oder dividiert. Der Quotient bleibt gleich.', 'Umgekehrt proportional: Die Werte werden entgegengesetzt verändert. Das Produkt bleibt gleich.', '«Je mehr – desto weniger» allein bedeutet noch nicht «umgekehrt proportional».']); } }
+];
+
+/* ============ Station 6: Selbstständig üben ============ */
+const CTX = {
+  cards: n => ({ headA: 'Anzahl Kinder', headB: 'Karten pro Kind', nameX: 'die Anzahl Kinder', nameY: 'die Anzahl Karten pro Kind', constTxt: `Es sind immer ${n} Karten.` }),
+  stones: n => ({ headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', nameX: 'die Anzahl Gruppen', nameY: 'die Anzahl Steine pro Gruppe', constTxt: `Es sind immer ${n} Steine.`, stones: true }),
+  thing: (n, what, per, who) => ({ headA: 'Anzahl ' + who, headB: what + ' pro ' + per, nameX: 'die Anzahl ' + who, nameY: 'die Anzahl ' + what + ' pro ' + per, constTxt: `Es sind immer ${n} ${what}.` }),
+  velo: km => ({ headA: 'Geschwindigkeit', headB: 'Fahrzeit', unitA: 'km/h', unitB: 'min', nameX: 'die Geschwindigkeit', nameY: 'die Fahrzeit', constTxt: `Die Strecke bleibt ${km} km.` }),
+  veloH: km => ({ headA: 'Geschwindigkeit', headB: 'Fahrzeit', unitA: 'km/h', unitB: 'h', nameX: 'die Geschwindigkeit', nameY: 'die Fahrzeit', constTxt: `Die Strecke bleibt ${km} km.` }),
+  juice: l => ({ headA: 'Anzahl Gefässe', headB: 'Menge pro Gefäss', unitB: 'l', nameX: 'die Anzahl Gefässe', nameY: 'die Menge pro Gefäss', constTxt: `Es sind immer ${fmtNum(l)} l Saft.` }),
+  work: () => ({ headA: 'Anzahl Personen', headB: 'Benötigte Zeit', unitB: 'min', nameX: 'die Anzahl Personen', nameY: 'die benötigte Zeit', constTxt: 'Die ganze Arbeit bleibt gleich.' })
+};
+const COND = ' Alle arbeiten gleich schnell und gleichzeitig.';
+const inv = (key, text, ctx, x1, y1, x2, extra = {}) => () => invStep(Object.assign({ key, title: 'Aufgabe', text, x1, y1, x2 }, ctx, extra));
+const POOL = {
+  basic: {
+    b1: inv('b1', '24 Karten werden auf 4 Kinder verteilt. Jedes Kind erhält 6 Karten. Wie viele Karten erhält jedes Kind, wenn sich 8 Kinder die Karten teilen?', CTX.cards(24), 4, 6, 8, { choose: true }),
+    b2: inv('b2', '12 Steine liegen in 2 Gruppen mit je 6 Steinen. Wie viele Steine hat jede Gruppe bei 4 Gruppen?', CTX.stones(12), 2, 6, 4, { choose: true }),
+    b3: inv('b3', '18 Steine liegen in 3 Gruppen mit je 6 Steinen. Wie viele Steine hat jede Gruppe bei 6 Gruppen?', CTX.stones(18), 3, 6, 6),
+    b4: inv('b4', '20 Bonbons werden verteilt. 2 Kinder erhalten je 10 Bonbons. Wie viele erhält jedes Kind bei 4 Kindern?', CTX.thing(20, 'Bonbons', 'Kind', 'Kinder'), 2, 10, 4, { choose: true }),
+    b5: inv('b5', '16 Äpfel werden auf 4 Körbe verteilt, je 4 Äpfel. Wie viele Äpfel kommen in jeden Korb, wenn es nur 2 Körbe sind?', CTX.thing(16, 'Äpfel', 'Korb', 'Körbe'), 4, 4, 2, { choose: true }),
+    b6: inv('b6', '30 Steine liegen in 6 Gruppen mit je 5 Steinen. Wie viele Steine hat jede Gruppe bei 3 Gruppen?', CTX.stones(30), 6, 5, 3),
+    b7: inv('b7', '24 Steine liegen in 8 Gruppen mit je 3 Steinen. Wie viele Steine hat jede Gruppe bei 4 Gruppen?', CTX.stones(24), 8, 3, 4, { choose: true }),
+    b8: inv('b8', '36 Karten werden verteilt. 3 Kinder erhalten je 12 Karten. Wie viele erhält jedes Kind bei 6 Kindern?', CTX.cards(36), 3, 12, 6),
+    b9: inv('b9', '40 Murmeln werden verteilt. 4 Kinder erhalten je 10 Murmeln. Wie viele erhält jedes Kind bei 8 Kindern?', CTX.thing(40, 'Murmeln', 'Kind', 'Kinder'), 4, 10, 8),
+    b10: inv('b10', '12 Stifte werden auf 6 Becher verteilt, je 2 Stifte. Wie viele Stifte kommen in jeden Becher, wenn es 3 Becher sind?', CTX.thing(12, 'Stifte', 'Becher', 'Becher'), 6, 2, 3, { choose: true }),
+    b11: () => tableStep(Object.assign({ key: 'b11', title: 'Aufgabe', text: '24 Steine werden verteilt. Ergänze die Tabelle.', P: 24, rows: [{ a: 1, b: 24 }, { a: 2, b: 12, bIn: true }, { a: 4, b: 6, bIn: true }, { a: 8, b: 3, bIn: true }] }, CTX.stones(24))),
+    b12: () => tableStep(Object.assign({ key: 'b12', title: 'Aufgabe', text: '30 Karten werden verteilt. Ergänze die Tabelle.', P: 30, rows: [{ a: 1, b: 30 }, { a: 2, b: 15, bIn: true }, { a: 3, b: 10, bIn: true }, { a: 6, b: 5, bIn: true }] }, CTX.cards(30))),
+    b13: () => mcStep({ key: 'b13', title: 'Aufgabe', text: 'Steine werden gleichmässig verteilt.', html: tabB(false), q: 'Die Anzahl Gruppen wird verdoppelt. Was passiert mit den Steinen pro Gruppe?', shuffle: true, options: [{ t: '÷ 2', ok: true, fb: 'Genau. Doppelt so viele Gruppen – halb so viele Steine pro Gruppe.' }, { t: '× 2', fb: 'Das wäre direkt proportional. Hier haben mehr Gruppen weniger Steine.' }, { t: '+ 2', fb: 'Plus und Minus helfen hier nicht. Gesucht ist die entgegengesetzte Rechnung zu × 2.' }], hints: ['Was ist die entgegengesetzte Rechnung zu «× 2»?'] }),
+    b14: () => mcStep({ key: 'b14', title: 'Aufgabe', text: 'Karten werden gleichmässig verteilt.', q: 'Die Anzahl Kinder wird durch 3 geteilt. Was passiert mit den Karten pro Kind?', shuffle: true, options: [{ t: '× 3', ok: true, fb: 'Genau. Weniger Kinder – mehr Karten für jedes Kind.' }, { t: '÷ 3', fb: 'Weniger Kinder bedeutet: Jedes Kind bekommt mehr Karten, nicht weniger.' }, { t: '− 3', fb: 'Plus und Minus helfen hier nicht.' }], hints: ['Wenn weniger Kinder teilen: Bekommt jedes mehr oder weniger?'] }),
+    b15: () => productStep({ key: 'b15', title: 'Aufgabe', text: 'Bestimme das Produkt, das in jeder Zeile gleich bleibt.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 2, b: 9 }, { a: 3, b: 6 }, { a: 6, b: 3 }] }),
+    b16: () => productStep({ key: 'b16', title: 'Aufgabe', text: 'Bestimme das Produkt, das in jeder Zeile gleich bleibt.', headA: 'Anzahl Kinder', headB: 'Karten pro Kind', rows: [{ a: 4, b: 5 }, { a: 2, b: 10 }, { a: 10, b: 2 }] }),
+    b17: () => judgeStep({ key: 'b17', s: '12 Kekse werden gleichmässig verteilt. Je mehr Kinder, desto weniger Kekse pro Kind.', a: 'u', why: 'Umgekehrt proportional: doppelt so viele Kinder – halb so viele Kekse pro Kind.' }),
+    b18: () => judgeStep({ key: 'b18', s: 'Ein Heft kostet Fr. 2.–. Je mehr Hefte ich kaufe, desto mehr bezahle ich.', a: 'p', why: 'Proportional: doppelt so viele Hefte – doppelt so viel Geld.' }),
+    b19: () => judgeStep({ key: 'b19', s: 'Je mehr ich esse, desto weniger Hunger habe ich.', a: 'k', why: 'Keines von beidem: Wer doppelt so viel isst, hat nicht genau halb so viel Hunger.', no: { u: '«Je mehr – desto weniger» allein genügt nicht.' } }),
+    b20: inv('b20', 'Eine Strecke ist 6 km lang. Mit 6 km/h brauchst du 60 min. Wie lange brauchst du mit 12 km/h? (Gleiches Tempo, keine Pausen.)', CTX.velo(6), 6, 60, 12, { choose: true }),
+    b21: inv('b21', '4 Liter Saft werden auf 2 Flaschen verteilt, je 2 l. Wie viel Saft kommt in jede Flasche, wenn es 4 Flaschen sind?', CTX.juice(4), 2, 2, 4),
+    b22: inv('b22', '2 Personen brauchen für eine Arbeit 30 min. Wie lange braucht 1 Person?' + COND, CTX.work(), 2, 30, 1),
+    b23: () => arrowsStep({ key: 'b23', title: 'Aufgabe', text: '24 Steine werden verteilt. Beschrifte beide Pfeile.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', rows: [{ a: 3, b: 8 }, { a: 6, b: 4 }] })
+  },
+  plus: {
+    p1: inv('p1', '6 Personen benötigen für eine gleichmässig aufteilbare Arbeit 40 Minuten. Wie lange benötigen 8 gleich schnell arbeitende Personen?', CTX.work(), 6, 40, 8),
+    p2: inv('p2', '72 Karten werden verteilt. 6 Kinder erhalten je 12 Karten. Wie viele erhält jedes Kind bei 8 Kindern?', CTX.cards(72), 6, 12, 8),
+    p3: inv('p3', 'Eine Strecke ist 12 km lang. Mit 18 km/h braucht man 40 min. Wie lange braucht man mit 24 km/h?', CTX.velo(12), 18, 40, 24),
+    p4: inv('p4', 'Eine Strecke ist 24 km lang. Mit 16 km/h braucht man 90 min. Wie lange braucht man mit 12 km/h?', CTX.velo(24), 16, 90, 12),
+    p5: inv('p5', '6 l Saft werden auf 4 Gefässe verteilt, je 1,5 l. Wie viel kommt in jedes Gefäss, wenn es 5 Gefässe sind?', CTX.juice(6), 4, 1.5, 5),
+    p6: inv('p6', '9 l Saft werden auf 6 Flaschen verteilt, je 1,5 l. Wie viel kommt in jede Flasche, wenn es 4 Flaschen sind?', CTX.juice(9), 6, 1.5, 4),
+    p7: inv('p7', 'Steine liegen in 5 Gruppen mit je 12 Steinen. Wie viele Gruppen braucht es, damit in jeder Gruppe nur 4 Steine liegen?', CTX.stones(60), 5, 12, null, { askA: true, y2: 4, stones: false }),
+    p8: inv('p8', '4 Personen brauchen 45 min. Wie viele Personen braucht es, damit die Arbeit in 30 min erledigt ist?' + COND, CTX.work(), 4, 45, null, { askA: true, y2: 30 }),
+    p9: () => tableStep(Object.assign({ key: 'p9', title: 'Aufgabe', text: '60 Bonbons werden verteilt. Ergänze die Tabelle.', P: 60, rows: [{ a: 3, b: 20 }, { a: 4, b: 15, bIn: true }, { a: 5, b: 12, bIn: true }, { a: 12, b: 5, bIn: true }, { a: 30, b: 2, aIn: true }] }, CTX.thing(60, 'Bonbons', 'Kind', 'Kinder'))),
+    p10: () => tableStep(Object.assign({ key: 'p10', title: 'Aufgabe', text: 'Eine Strecke ist 12 km lang. Ergänze die Fahrzeiten.', P: 720, rows: [{ a: 10, b: 72 }, { a: 15, b: 48, bIn: true }, { a: 20, b: 36, bIn: true }, { a: 30, b: 24, bIn: true }] }, CTX.velo(12))),
+    p11: () => errorStep({ key: 'p11', title: 'Aufgabe', text: '72 Karten werden verteilt. Ein Wert ist falsch. Finde und verbessere ihn.', headA: 'Anzahl Kinder', headB: 'Karten pro Kind', P: 72, wrong: 2, rows: [{ a: 2, b: 36 }, { a: 3, b: 24 }, { a: 4, b: 20 }, { a: 6, b: 12 }, { a: 8, b: 9 }] }),
+    p12: () => errorStep({ key: 'p12', title: 'Aufgabe', text: 'Strecke 12 km. Eine Fahrzeit ist falsch. Finde und verbessere sie.', headA: 'Geschwindigkeit', headB: 'Fahrzeit', unitA: 'km/h', unitB: 'min', P: 720, wrong: 2, rows: [{ a: 6, b: 120 }, { a: 12, b: 60 }, { a: 18, b: 45 }, { a: 24, b: 30 }] }),
+    p13: () => errorStep({ key: 'p13', title: 'Aufgabe', text: 'Noah hat für 24 Steine eine Tabelle gemacht. Er hat einmal wie bei Preisen gerechnet. Finde den Fehler.', headA: 'Anzahl Gruppen', headB: 'Steine pro Gruppe', P: 24, wrong: 1, rows: [{ a: 2, b: 12 }, { a: 4, b: 24 }, { a: 8, b: 3 }] }),
+    p14: () => judgeStep({ key: 'p14', s: 'Eine Flasche enthält 1 Liter. Je mehr ich trinke, desto weniger bleibt übrig.', a: 'k', why: 'Keines von beidem. Hier bleibt die Summe gleich (getrunken + übrig = 1 l), nicht das Produkt.', no: { u: 'Prüfe: Trinke ich 0,2 l statt 0,1 l, bleibt dann halb so viel übrig? 0,9 l → 0,8 l. Nein.' } }),
+    p15: () => judgeStep({ key: 'p15', s: 'Rechtecke mit 24 cm² Fläche: Je länger das Rechteck, desto schmaler ist es.', a: 'u', why: 'Umgekehrt proportional: Länge × Breite = 24 cm² bleibt gleich. Doppelt so lang – halb so breit.' }),
+    p16: () => judgeStep({ key: 'p16', s: 'Ein Taxi kostet Fr. 6.– Grundgebühr plus Fr. 3.– pro Kilometer. Je weiter ich fahre, desto mehr bezahle ich.', a: 'k', why: 'Keines von beidem: Wegen der Grundgebühr kosten 2 km (Fr. 12.–) nicht doppelt so viel wie 1 km (Fr. 9.–).', no: { p: 'Prüfe: 1 km kostet Fr. 9.–, 2 km kosten Fr. 12.–. Ist das doppelt so viel?' } }),
+    p17: () => mcStep({ key: 'p17', title: 'Aufgabe', text: '24 Steine: 1 Gruppe mit 24 Steinen und 2 Gruppen mit je 12 Steinen.', q: 'Mia addiert: «3 Gruppen mit je 36 Steinen.» Was stimmt?', shuffle: true, options: [{ t: 'Das stimmt nicht: 3 × 36 = 108, es sind aber nur 24 Steine. Richtig sind 3 Gruppen mit je 8 Steinen.', ok: true, fb: 'Genau. Zeilen addieren funktioniert hier nicht.' }, { t: 'Das stimmt, denn bei Preisen darf man auch addieren.', fb: 'Bei Preisen ja. Hier aber nicht: Prüfe das Produkt 3 × 36.' }, { t: 'Das stimmt nicht: Richtig sind 3 Gruppen mit je 12 Steinen.', fb: 'Prüfe: 3 × 12 = 36. Es sind aber 24 Steine.' }], hints: ['Prüfe: Wie viele Steine wären 3 Gruppen mit je 36 Steinen?'] }),
+    p18: inv('p18', '8 Personen brauchen für eine Arbeit 45 min. Wie lange brauchen 6 Personen?' + COND, CTX.work(), 8, 45, 6),
+    p19: inv('p19', 'Eine Strecke ist 36 km lang. Mit 12 km/h braucht man 3 h. Wie lange braucht man mit 9 km/h?', CTX.veloH(36), 12, 3, 9),
+    p20: inv('p20', 'Ein Futtervorrat reicht für 4 Hasen 15 Tage. Wie lange reicht er für 6 Hasen? (Alle Hasen fressen gleich viel.)', { headA: 'Anzahl Hasen', headB: 'Anzahl Tage', nameX: 'die Anzahl Hasen', nameY: 'die Anzahl Tage', constTxt: 'Der Futtervorrat bleibt gleich.' }, 4, 15, 6),
+    p21: inv('p21', '120 Bonbons werden verteilt. 8 Kinder erhalten je 15 Bonbons. Wie viele erhält jedes Kind bei 10 Kindern?', CTX.thing(120, 'Bonbons', 'Kind', 'Kinder'), 8, 15, 10),
+    p22: inv('p22', 'Saft wird auf 4 Gefässe verteilt, je 0,75 l. Wie viel kommt in jedes Gefäss, wenn es 6 Gefässe sind?', CTX.juice(3), 4, 0.75, 6),
+    p23: () => judgeStep({ key: 'p23', s: 'Eine Fahrt kostet Fr. 60.– Benzin. Je mehr Personen mitfahren und teilen, desto weniger bezahlt jede Person.', a: 'u', why: 'Umgekehrt proportional: Anzahl Personen × Betrag pro Person = Fr. 60.– bleibt gleich.' }),
+    p24: () => judgeStep({ key: 'p24', s: 'Je länger ich Klavier übe, desto besser spiele ich.', a: 'k', why: 'Keines von beidem: «Besser spielen» lässt sich nicht einfach verdoppeln oder halbieren.' })
+  }
+};
+
+BUILD[6] = () => {
+  const S = st(6);
+  const choose = {
+    title: 'Wähle deine Stufe', key: 'choose', task: 'Du bearbeitest eine Serie mit 6 Aufgaben. Es gibt keine Zeitbegrenzung.',
+    render(body, api) {
+      const box = h(`<div class="list">
+        <button class="item" type="button" data-l="basic"><span class="t">BASIC<br><span class="opt">Kleine Zahlen, Verteilen, Verdoppeln und Halbieren, einfache Tabellen</span></span>${S.level === 'basic' ? '<span class="ck">gewählt</span>' : ''}</button>
+        <button class="item" type="button" data-l="plus"><span class="t">PLUS<br><span class="opt">Grössere Zahlen, Velo und Fahrzeit, Flüssigkeiten, Fehler finden, Aussagen begründen</span></span>${S.level === 'plus' ? '<span class="ck">gewählt</span>' : ''}</button></div>`);
+      body.appendChild(box);
+      $$('[data-l]', box).forEach(b => b.onclick = () => { newSeries(b.dataset.l); RUN.steps = BUILD[6](); RUN.idx = 1; showStep(); });
+      return {};
+    }
+  };
+  if (!S.level || !S.ids) return [choose];
+  const tasks = S.ids.map(id => POOL[S.level][id]());
+  tasks.forEach((t, i) => t.title = `Aufgabe ${i + 1} von ${S.ids.length}`);
+  const summary = {
+    title: 'Serie geschafft', info: true, key: 'sum',
+    render(body) {
+      body.insertAdjacentHTML('beforeend', `<p class="task">Du hast alle 6 Aufgaben bearbeitet.</p><div class="choices"><button class="btn" type="button" data-a="again">Neue Serie (${S.level === 'basic' ? 'BASIC' : 'PLUS'})</button><button class="btn" type="button" data-a="switch">Stufe wechseln</button></div>`);
+      $('[data-a=again]', body).onclick = () => { newSeries(S.level); RUN.steps = BUILD[6](); RUN.idx = 1; showStep(); };
+      $('[data-a=switch]', body).onclick = () => { RUN.idx = 0; showStep(); };
+    }
+  };
+  return [choose, ...tasks, summary];
+};
+function newSeries(level) {
+  const S = st(6); S.level = level; S.ids = shuffle(Object.keys(POOL[level])).slice(0, 6);
+  S.c = { choose: 1 }; save();
+}
+
+/* ============ Vertiefung: Grafische Darstellung ============ */
+const PL = { W: 520, H: 380, l: 58, r: 16, t: 16, b: 48, xmax: 40, ymax: 180 };
+const px = x => PL.l + x / PL.xmax * (PL.W - PL.l - PL.r), py = y => PL.H - PL.b - y / PL.ymax * (PL.H - PL.t - PL.b);
+const BASE = [[6, 120], [12, 60], [18, 40], [24, 30], [36, 20]];
+const MORE = [[4, 180], [8, 90], [9, 80], [10, 72], [15, 48], [20, 36], [30, 24], [40, 18]];
+function plotSVG(pts, opts = {}) {
+  let s = `<svg class="plot" viewBox="0 0 ${PL.W} ${PL.H}" role="img" aria-label="Koordinatensystem: Geschwindigkeit und Fahrzeit"><g class="grid">`;
+  for (let x = 0; x <= 40; x += 2) s += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(180)}" ${x % 10 ? '' : 'style="stroke:#DCDFE2"'}/>`;
+  for (let y = 0; y <= 180; y += 10) s += `<line x1="${px(0)}" y1="${py(y)}" x2="${px(40)}" y2="${py(y)}" ${y % 30 ? '' : 'style="stroke:#DCDFE2"'}/>`;
+  s += `</g><g class="axis"><line x1="${px(0)}" y1="${py(0)}" x2="${px(40) + 6}" y2="${py(0)}"/><line x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="${py(180) - 6}"/></g>`;
+  for (let x = 0; x <= 40; x += 6) s += `<text x="${px(x)}" y="${py(0) + 18}" text-anchor="middle">${x}</text>`;
+  for (let y = 0; y <= 180; y += 30) s += `<text x="${px(0) - 8}" y="${py(y) + 4}" text-anchor="end">${y}</text>`;
+  s += `<text x="${(px(0) + px(40)) / 2}" y="${PL.H - 8}" text-anchor="middle" style="fill:#2A2E33;font-weight:600">Geschwindigkeit in km/h</text><text x="14" y="${(py(0) + py(180)) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(py(0) + py(180)) / 2})" style="fill:#2A2E33;font-weight:600">Fahrzeit in min</text>`;
+  if (opts.curve) { let d = ''; for (let x = 4; x <= 40.001; x += 0.25) d += (d ? ' L ' : 'M ') + px(x).toFixed(1) + ' ' + py(720 / x).toFixed(1); s += `<path d="${d}" fill="none" stroke="#2A2E33" stroke-width="2"/>`; }
+  pts.forEach(p => s += `<circle class="${p[2] ? 'pt2' : 'pt'}" cx="${px(p[0])}" cy="${py(p[1])}" r="6"/>`);
+  if (opts.cursor) s += `<circle cx="${px(opts.cursor[0])}" cy="${py(opts.cursor[1])}" r="7" fill="none" stroke="#9A6A1E" stroke-width="2.5"/>`;
+  return s + '</svg>';
+}
+BUILD[7] = () => [
+  {
+    title: 'Punkte eintragen', key: 'g1', task: 'Eine Velostrecke ist 12 km lang. Wähle ein Wertepaar und tippe an die passende Stelle im Koordinatensystem.',
+    render(body, api) {
+      const S = st(7); S.placed = S.placed || []; let sel = null, cursor = null;
+      const lay = h('<div class="cols"><div class="pl"></div><div class="side2"></div></div>'); body.appendChild(lay);
+      const pl = $('.pl', lay), sd = $('.side2', lay);
+      function draw() {
+        pl.innerHTML = plotSVG(S.placed.map(i => BASE[i]), { cursor });
+        const svg = $('svg', pl);
+        svg.addEventListener('click', e => {
+          if (sel == null) { api.fb('info', 'Wähle zuerst rechts ein Wertepaar.'); return; }
+          const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+          const x = Math.round(((q.x - PL.l) / (PL.W - PL.l - PL.r) * PL.xmax) / 2) * 2, y = Math.round(((PL.H - PL.b - q.y) / (PL.H - PL.t - PL.b) * PL.ymax) / 10) * 10;
+          place(x, y);
+        });
+        sd.innerHTML = `<p class="lbl">Wertepaar wählen (Geschwindigkeit in km/h | Fahrzeit in min)</p><div class="pairs">${BASE.map((p, i) => `<button class="btn sm ${i === sel ? 'sel' : ''} ${S.placed.includes(i) ? 'tested' : ''}" type="button" data-i="${i}">${p[0]} | ${p[1]}</button>`).join('')}</div>
+          <p class="small muted" style="margin-top:14px">Ohne Antippen: Gib die Koordinaten ein.</p><div class="choices" style="align-items:center"><input class="in-num" data-c="x" inputmode="numeric" aria-label="Geschwindigkeit in km/h" placeholder="km/h"><input class="in-num" data-c="y" inputmode="numeric" aria-label="Fahrzeit in min" placeholder="min"><button class="btn sm" type="button" data-a="set">Punkt setzen</button></div>`;
+        $$('[data-i]', sd).forEach(b => b.onclick = () => { sel = +b.dataset.i; cursor = null; api.clearFb(); draw(); });
+        $('[data-a=set]', sd).onclick = () => { if (sel == null) return api.fb('info', 'Wähle zuerst ein Wertepaar.'); const x = parseNum($('[data-c=x]', sd).value), y = parseNum($('[data-c=y]', sd).value); if (x == null || y == null) return api.fb('info', 'Gib beide Zahlen ein.'); place(x, y); };
+      }
+      function place(x, y) {
+        const p = BASE[sel];
+        if (x === p[0] && y === p[1]) { if (!S.placed.includes(sel)) S.placed.push(sel); save(); cursor = null; api.fb('ok', `Richtig: ${p[0]} km/h und ${p[1]} min.`); sel = null; draw(); if (S.placed.length === BASE.length) api.complete('Alle fünf Punkte sind eingetragen.'); }
+        else { cursor = [x, y]; api.wrong(); api.fb('no', `Dein Punkt liegt bei ${x} km/h und ${y} min. Gesucht: ${p[0]} km/h (waagrecht) und ${p[1]} min (senkrecht). Gehe zuerst nach rechts, dann nach oben.`); draw(); }
+      }
+      draw();
+      if (S.placed.length === BASE.length) api.complete();
+      return { hint: l => l === 1 ? 'Die Geschwindigkeit findest du auf der waagrechten Achse, die Fahrzeit auf der senkrechten Achse.' : l === 2 ? 'Beispiel 6 | 120: Gehe auf der waagrechten Achse bis 6. Gehe von dort senkrecht nach oben bis auf die Höhe von 120.' : null };
+    }
+  },
+  {
+    title: 'Weitere Punkte', key: 'g2', task: 'Berechne eine weitere Fahrzeit. Dann ergänzt das Programm mehr Punkte.',
+    render(body, api) {
+      let added = api.done;
+      const lay = h('<div class="cols"><div class="pl"></div><div class="sd"></div></div>'); body.appendChild(lay);
+      const draw = () => { $('.pl', lay).innerHTML = plotSVG(BASE.concat(added ? MORE.map(p => [p[0], p[1], 1]) : [])); };
+      draw();
+      const sd = $('.sd', lay);
+      sd.innerHTML = `<p style="font-size:20px;font-weight:600">Die Strecke ist 12 km = 720 min bei 1 km/h. Wie lange brauchst du mit 10 km/h?</p><div class="choices" style="align-items:center"><input class="in-num" inputmode="numeric" aria-label="Fahrzeit in min"><span class="unit">min</span></div>`;
+      return {
+        check() {
+          const v = parseNum($('input', sd).value);
+          if (v == null) return { ok: false, type: 'info', msg: 'Schreibe eine Zahl.' };
+          if (eq(v, 72)) { added = true; draw(); return { ok: true, msg: '10 × 72 = 720. Die blauen Punkte sind weitere Wertepaare: 4 | 180, 8 | 90, 9 | 80, 10 | 72, 15 | 48, 20 | 36, 30 | 24, 40 | 18.' }; }
+          return { ok: false, msg: diagInv(v, 12, 60, 10, { x: 'die Geschwindigkeit', y: 'die Fahrzeit' }) };
+        },
+        hint: l => l === 1 ? 'Das Produkt bleibt gleich: 12 km/h × 60 min = 720.' : l === 2 ? '10 × ? = 720' : { steps: [{ q: '12 × 60 = ', ans: 720 }, { q: '720 ÷ 10 = ', ans: 72, unit: 'min' }] },
+        sol: () => '12 × 60 = 720. 720 ÷ 10 = 72 min.'
+      };
+    }
+  },
+  {
+    title: 'Die Kurve', key: 'g3', task: 'Verbinde die Punkte zu einer Kurve und beobachte.',
+    render(body, api) {
+      let shown = api.done;
+      const pts = BASE.concat(MORE.map(p => [p[0], p[1], 1]));
+      const lay = h('<div class="cols"><div class="pl"></div><div class="sd"></div></div>'); body.appendChild(lay);
+      const pl = $('.pl', lay), sd = $('.sd', lay);
+      const qs = [
+        ['Wie verläuft die Kurve?', [{ t: 'Sie fällt: Je grösser die Geschwindigkeit, desto kürzer die Fahrzeit.', ok: true, fb: 'Genau.' }, { t: 'Sie steigt.', fb: 'Folge der Kurve von links nach rechts: Geht es hinauf oder hinunter?' }]],
+        ['Ist sie eine gerade Linie?', [{ t: 'Ja.', fb: 'Lege in Gedanken ein Lineal an. Passt es?' }, { t: 'Nein, sie ist gebogen.', ok: true, fb: 'Genau. Bei proportionalen Zusammenhängen gäbe es eine gerade Linie – hier nicht.' }]],
+        ['Was passiert bei sehr grossen Geschwindigkeiten?', [{ t: 'Die Fahrzeit wird immer kleiner, aber nie 0. Die Kurve nähert sich der waagrechten Achse.', ok: true, fb: 'Genau. Und bei kleinen Geschwindigkeiten nähert sie sich der senkrechten Achse.' }, { t: 'Die Fahrzeit wird irgendwann 0.', fb: 'Für 12 km braucht man immer etwas Zeit, auch wenn man sehr schnell fährt.' }]],
+        ['Warum gibt es keinen Punkt bei 0 km/h?', [{ t: 'Mit 0 km/h kommt man nie ans Ziel. Es gibt keine Fahrzeit.', ok: true, fb: 'Genau. Durch 0 kann man nicht teilen.' }, { t: 'Weil 0 nicht auf der Achse steht.', fb: 'Die 0 steht auf der Achse. Überlege: Wie lange brauchst du für 12 km, wenn du stehen bleibst?' }]]
+      ];
+      function draw() { pl.innerHTML = plotSVG(pts, { curve: shown }); }
+      draw();
+      if (!shown) { sd.innerHTML = '<button class="btn pri" type="button">Kurve zeigen</button>'; $('button', sd).onclick = () => { shown = true; draw(); sd.innerHTML = ''; ask(); }; }
+      else ask();
+      function ask() { askSeq(sd, qs.map(q => ({ q: q[0], mc: q[1] })), () => api.complete(), api); }
+      return {};
+    }
+  },
+  { title: 'Zusatzwissen: Hyperbel', info: true, key: 'g4', render(body) { body.innerHTML = `<div class="cols"><div>${plotSVG(BASE.concat(MORE.map(p => [p[0], p[1], 1])), { curve: true })}</div><div>${merkHTML(['Umgekehrt proportionale Zusammenhänge ergeben im Koordinatensystem eine gebogene, fallende Kurve.', 'Diese Kurve heisst <b>Hyperbel</b>. Sie kommt den Achsen immer näher, berührt sie aber nie.'], 'Zusatzwissen')}</div></div>`; } }
+];
+
+/* ============ Start ============ */
+window.addEventListener('hashchange', () => { const m = location.hash.match(/^#\/s(\d)$/); if (!m && RUN) goHome(); });
+(function init() { const m = location.hash.match(/^#\/s(\d)$/); if (m && BUILD[m[1]]) openStation(+m[1]); else goHome(); })();
+</script>
+</body></html>
